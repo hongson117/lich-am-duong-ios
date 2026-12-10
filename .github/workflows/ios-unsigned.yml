@@ -80,6 +80,9 @@ jobs:
           node scripts/check-artwork.mjs
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --no-install
+      - name: Fetch official Microsoft ONNX Runtime iOS XCFramework (v1.24.4)
+        shell: bash
+        run: bash scripts/fetch-onnxruntime-ios.sh
       - name: Install CocoaPods
         working-directory: ios
         run: pod install

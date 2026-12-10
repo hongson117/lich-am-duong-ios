@@ -46,24 +46,309 @@ const NAM_MINH_TTS_M = `#import "NamMinhTtsModule.h"
 #import <math.h>
 #import <string.h>
 
-#if __has_include(<onnxruntime_objc/onnxruntime.h>)
-#import <onnxruntime_objc/onnxruntime.h>
-#elif __has_include(<onnxruntime/onnxruntime.h>)
-#import <onnxruntime/onnxruntime.h>
+#if __has_include(<onnxruntime/onnxruntime_c_api.h>)
+#include <onnxruntime/onnxruntime_c_api.h>
 #else
-#import "onnxruntime.h"
+#include "onnxruntime_c_api.h"
 #endif
 
 static NSString *const kVoiceNamMinh = @"nam-minh";
 static NSString *const kVoiceThucDoan = @"thuc-doan";
 static double const kSampleRate = 24000.0;
 
+static NSError *OrtMakeError(const OrtApi *api, OrtStatus *status, NSString *fallback) {
+  NSString *msg = fallback;
+  if (status != NULL && api != NULL) {
+    const char *raw = api->GetErrorMessage(status);
+    if (raw != NULL && raw[0] != '\0') {
+      msg = [NSString stringWithUTF8String:raw] ?: fallback;
+    }
+    api->ReleaseStatus(status);
+  }
+  return [NSError errorWithDomain:@"NamMinhTts"
+                             code:1
+                         userInfo:@{NSLocalizedDescriptionKey: msg}];
+}
+
+static void OrtReleaseInputs(const OrtApi *api, OrtValue **values, size_t count, OrtMemoryInfo *memInfo) {
+  if (api != NULL) {
+    for (size_t i = 0; i < count; i++) {
+      if (values[i] != NULL) {
+        api->ReleaseValue(values[i]);
+        values[i] = NULL;
+      }
+    }
+    if (memInfo != NULL) {
+      api->ReleaseMemoryInfo(memInfo);
+    }
+  }
+}
+
+@interface NamMinhOrtSession : NSObject
+- (nullable instancetype)initWithApi:(const OrtApi *)api
+                                 env:(OrtEnv *)env
+                           modelPath:(NSString *)modelPath
+                               error:(NSError **)error;
+- (nullable NSData *)synthesizeWithPhonemeData:(NSData *)phonemeData
+                                      toneData:(NSData *)toneData
+                                       sylData:(NSData *)sylData
+                                    stressData:(NSData *)stressData
+                                         count:(NSUInteger)count
+                                         speed:(float)speed
+                                         pause:(float)pause
+                                         error:(NSError **)error;
+@end
+
+@implementation NamMinhOrtSession {
+  const OrtApi *_api;
+  OrtSession *_session;
+  NSSet<NSString *> *_inputNames;
+  NSString *_outputName;
+}
+
+- (nullable instancetype)initWithApi:(const OrtApi *)api
+                                 env:(OrtEnv *)env
+                           modelPath:(NSString *)modelPath
+                               error:(NSError **)error {
+  self = [super init];
+  if (!self) return nil;
+
+  _api = api;
+  if (!_api || !env) {
+    if (error) *error = OrtMakeError(NULL, NULL, @"Không khởi tạo được ONNX Runtime C API.");
+    return nil;
+  }
+
+  OrtSessionOptions *options = NULL;
+  OrtStatus *status = _api->CreateSessionOptions(&options);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không tạo được OrtSessionOptions.");
+    return nil;
+  }
+
+  status = _api->SetIntraOpNumThreads(options, 2);
+  if (status != NULL) {
+    _api->ReleaseSessionOptions(options);
+    if (error) *error = OrtMakeError(_api, status, @"Không đặt được số luồng ONNX Runtime.");
+    return nil;
+  }
+
+  status = _api->SetSessionGraphOptimizationLevel(options, ORT_ENABLE_ALL);
+  if (status != NULL) {
+    _api->ReleaseSessionOptions(options);
+    if (error) *error = OrtMakeError(_api, status, @"Không đặt được mức tối ưu ONNX Runtime.");
+    return nil;
+  }
+
+  status = _api->CreateSession(env, modelPath.UTF8String, options, &_session);
+  _api->ReleaseSessionOptions(options);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không nạp được mô hình giọng đọc ONNX.");
+    return nil;
+  }
+
+  OrtAllocator *allocator = NULL;
+  status = _api->GetAllocatorWithDefaultOptions(&allocator);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không lấy được OrtAllocator.");
+    return nil;
+  }
+
+  size_t inputCount = 0;
+  status = _api->SessionGetInputCount(_session, &inputCount);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không đọc được danh sách đầu vào ONNX.");
+    return nil;
+  }
+
+  NSMutableSet<NSString *> *inNames = [NSMutableSet setWithCapacity:inputCount];
+  for (size_t i = 0; i < inputCount; i++) {
+    char *name = NULL;
+    status = _api->SessionGetInputName(_session, i, allocator, &name);
+    if (status != NULL) {
+      if (error) *error = OrtMakeError(_api, status, @"Không đọc được tên đầu vào ONNX.");
+      return nil;
+    }
+    if (name != NULL) {
+      NSString *str = [NSString stringWithUTF8String:name];
+      if (str) [inNames addObject:str];
+      OrtStatus *freeSt = _api->AllocatorFree(allocator, name);
+      if (freeSt != NULL) _api->ReleaseStatus(freeSt);
+    }
+  }
+  _inputNames = [inNames copy];
+
+  size_t outputCount = 0;
+  status = _api->SessionGetOutputCount(_session, &outputCount);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không đọc được danh sách đầu ra ONNX.");
+    return nil;
+  }
+
+  NSString *chosenOutput = @"audio";
+  for (size_t i = 0; i < outputCount; i++) {
+    char *name = NULL;
+    status = _api->SessionGetOutputName(_session, i, allocator, &name);
+    if (status != NULL) {
+      if (error) *error = OrtMakeError(_api, status, @"Không đọc được tên đầu ra ONNX.");
+      return nil;
+    }
+    if (name != NULL) {
+      NSString *str = [NSString stringWithUTF8String:name];
+      if (i == 0 && str.length > 0) chosenOutput = str;
+      if ([str isEqualToString:@"audio"]) chosenOutput = @"audio";
+      OrtStatus *freeSt = _api->AllocatorFree(allocator, name);
+      if (freeSt != NULL) _api->ReleaseStatus(freeSt);
+    }
+  }
+  _outputName = chosenOutput;
+  return self;
+}
+
+- (void)dealloc {
+  if (_api && _session) {
+    _api->ReleaseSession(_session);
+    _session = NULL;
+  }
+}
+
+- (nullable NSData *)synthesizeWithPhonemeData:(NSData *)phonemeData
+                                      toneData:(NSData *)toneData
+                                       sylData:(NSData *)sylData
+                                    stressData:(NSData *)stressData
+                                         count:(NSUInteger)count
+                                         speed:(float)speed
+                                         pause:(float)pause
+                                         error:(NSError **)error {
+  if (count <= 2 || phonemeData.length != count * sizeof(int64_t)
+      || toneData.length != phonemeData.length
+      || sylData.length != phonemeData.length) {
+    if (error) *error = OrtMakeError(NULL, NULL, @"Dữ liệu âm vị đầu vào không hợp lệ.");
+    return nil;
+  }
+
+  OrtMemoryInfo *memInfo = NULL;
+  OrtStatus *status = _api->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memInfo);
+  if (status != NULL) {
+    if (error) *error = OrtMakeError(_api, status, @"Không tạo được OrtMemoryInfo.");
+    return nil;
+  }
+
+  NSMutableData *phonemeBuf = [phonemeData mutableCopy];
+  NSMutableData *toneBuf = [toneData mutableCopy];
+  NSMutableData *sylBuf = [sylData mutableCopy];
+  size_t expectedStressBytes = (size_t)count * 3 * sizeof(float);
+  NSMutableData *stressBuf = [NSMutableData dataWithLength:expectedStressBytes];
+  if (stressData.length > 0) {
+    size_t copyLen = MIN(stressData.length, expectedStressBytes);
+    memcpy(stressBuf.mutableBytes, stressData.bytes, copyLen);
+  }
+
+  int64_t voiceIdVal = 0;
+  float speedVal = (float)fmax(0.6, fmin(1.5, speed));
+  float pitchShiftVal = 0.0f;
+  float pauseVal = (float)fmax(0.6, fmin(1.8, pause));
+
+  const char *inputNames[8];
+  OrtValue *inputValues[8] = {NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL};
+  size_t inputCount = 0;
+
+  int64_t seqShape[2] = {1, (int64_t)count};
+  int64_t stressShape[3] = {1, (int64_t)count, 3};
+  int64_t scalarShape[1] = {1};
+
+  #define ADD_TENSOR(nameCStr, ptr, byteLen, shapeArr, rank, dtype) do { \
+    OrtValue *tVal = NULL; \
+    OrtStatus *st = _api->CreateTensorWithDataAsOrtValue( \
+      memInfo, (void *)(ptr), (byteLen), (shapeArr), (rank), (dtype), &tVal); \
+    if (st != NULL) { \
+      OrtReleaseInputs(_api, inputValues, inputCount, memInfo); \
+      if (error) *error = OrtMakeError(_api, st, @"Không tạo được tensor đầu vào ONNX."); \
+      return nil; \
+    } \
+    inputNames[inputCount] = (nameCStr); \
+    inputValues[inputCount] = tVal; \
+    inputCount++; \
+  } while (0)
+
+  ADD_TENSOR("phoneme_ids", phonemeBuf.mutableBytes, phonemeBuf.length, seqShape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64);
+  ADD_TENSOR("tone_ids", toneBuf.mutableBytes, toneBuf.length, seqShape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64);
+  ADD_TENSOR("syl_pos", sylBuf.mutableBytes, sylBuf.length, seqShape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64);
+
+  if ([_inputNames containsObject:@"stress"]) {
+    ADD_TENSOR("stress", stressBuf.mutableBytes, stressBuf.length, stressShape, 3, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT);
+  }
+  if ([_inputNames containsObject:@"voice_id"]) {
+    ADD_TENSOR("voice_id", &voiceIdVal, sizeof(voiceIdVal), scalarShape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64);
+  }
+  if ([_inputNames containsObject:@"speed"]) {
+    ADD_TENSOR("speed", &speedVal, sizeof(speedVal), scalarShape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT);
+  }
+  if ([_inputNames containsObject:@"pitch_shift"]) {
+    ADD_TENSOR("pitch_shift", &pitchShiftVal, sizeof(pitchShiftVal), scalarShape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT);
+  }
+  if ([_inputNames containsObject:@"pause"]) {
+    ADD_TENSOR("pause", &pauseVal, sizeof(pauseVal), scalarShape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT);
+  }
+
+  #undef ADD_TENSOR
+
+  const char *outNameCStr = _outputName.UTF8String;
+  OrtValue *outputValue = NULL;
+  status = _api->Run(_session,
+                     NULL,
+                     inputNames,
+                     (const OrtValue *const *)inputValues,
+                     inputCount,
+                     &outNameCStr,
+                     1,
+                     &outputValue);
+  OrtReleaseInputs(_api, inputValues, inputCount, memInfo);
+
+  if (status != NULL || outputValue == NULL) {
+    if (outputValue) _api->ReleaseValue(outputValue);
+    if (error) *error = OrtMakeError(_api, status, @"Không tổng hợp được giọng đọc ONNX.");
+    return nil;
+  }
+
+  OrtTensorTypeAndShapeInfo *typeInfo = NULL;
+  status = _api->GetTensorTypeAndShape(outputValue, &typeInfo);
+  if (status != NULL || typeInfo == NULL) {
+    if (typeInfo) _api->ReleaseTensorTypeAndShapeInfo(typeInfo);
+    _api->ReleaseValue(outputValue);
+    if (error) *error = OrtMakeError(_api, status, @"Không đọc được kích thước âm thanh đầu ra.");
+    return nil;
+  }
+
+  size_t elemCount = 0;
+  status = _api->GetTensorShapeElementCount(typeInfo, &elemCount);
+  _api->ReleaseTensorTypeAndShapeInfo(typeInfo);
+  if (status != NULL || elemCount == 0) {
+    _api->ReleaseValue(outputValue);
+    if (error) *error = OrtMakeError(_api, status, @"Không đọc được dữ liệu âm thanh đầu ra.");
+    return nil;
+  }
+
+  float *rawFloats = NULL;
+  status = _api->GetTensorMutableData(outputValue, (void **)&rawFloats);
+  if (status != NULL || rawFloats == NULL) {
+    _api->ReleaseValue(outputValue);
+    if (error) *error = OrtMakeError(_api, status, @"Không đọc được bộ đệm âm thanh ONNX.");
+    return nil;
+  }
+
+  NSData *result = [NSData dataWithBytes:rawFloats length:elemCount * sizeof(float)];
+  _api->ReleaseValue(outputValue);
+  return result;
+}
+
+@end
+
 @interface NamMinhTtsModule ()
 @property (nonatomic, strong) dispatch_queue_t ttsQueue;
 @property (nonatomic, strong) NSObject *stateLock;
 @property (nonatomic, strong) NSObject *sessionLock;
-@property (nonatomic, strong) ORTEnv *ortEnv;
-@property (nonatomic, strong) NSMutableDictionary<NSString *, ORTSession *> *sessions;
+@property (nonatomic, strong) NSMutableDictionary<NSString *, NamMinhOrtSession *> *sessions;
 @property (nonatomic, strong) AVAudioEngine *audioEngine;
 @property (nonatomic, strong) AVAudioPlayerNode *playerNode;
 @property (nonatomic, strong) AVAudioFormat *audioFormat;
@@ -76,7 +361,10 @@ static double const kSampleRate = 24000.0;
 @property (nonatomic, copy) NSString *currentSubtitle;
 @end
 
-@implementation NamMinhTtsModule
+@implementation NamMinhTtsModule {
+  const OrtApi *_ortApi;
+  OrtEnv *_ortEnv;
+}
 
 RCT_EXPORT_MODULE(NamMinhTts);
 
@@ -109,6 +397,13 @@ RCT_EXPORT_MODULE(NamMinhTts);
 - (void)dealloc {
   [[NSNotificationCenter defaultCenter] removeObserver:self];
   [self stopInternal];
+  @synchronized(self.sessionLock) {
+    [self.sessions removeAllObjects];
+    if (_ortApi && _ortEnv) {
+      _ortApi->ReleaseEnv(_ortEnv);
+      _ortEnv = NULL;
+    }
+  }
 }
 
 - (NSArray<NSString *> *)supportedEvents {
@@ -149,17 +444,27 @@ RCT_EXPORT_MODULE(NamMinhTts);
   return path;
 }
 
-- (ORTSession *)sessionForVoice:(NSString *)voiceKey error:(NSError **)error {
+- (NamMinhOrtSession *)sessionForVoice:(NSString *)voiceKey error:(NSError **)error {
   NSString *resolved = [self resolveVoiceKey:voiceKey];
   @synchronized(self.sessionLock) {
-    ORTSession *existing = self.sessions[resolved];
+    NamMinhOrtSession *existing = self.sessions[resolved];
     if (existing) {
       return existing;
     }
 
-    if (!self.ortEnv) {
-      self.ortEnv = [[ORTEnv alloc] initWithLoggingLevel:ORTLoggingLevelWarning error:error];
-      if (!self.ortEnv) {
+    if (!_ortApi) {
+      const OrtApiBase *base = OrtGetApiBase();
+      _ortApi = base ? base->GetApi(ORT_API_VERSION) : NULL;
+      if (!_ortApi) {
+        if (error) *error = OrtMakeError(NULL, NULL, @"Không khởi tạo được ONNX Runtime C API.");
+        return nil;
+      }
+    }
+
+    if (!_ortEnv) {
+      OrtStatus *status = _ortApi->CreateEnv(ORT_LOGGING_LEVEL_WARNING, "LichAmDuongTts", &_ortEnv);
+      if (status != NULL) {
+        if (error) *error = OrtMakeError(_ortApi, status, @"Không khởi tạo được OrtEnv.");
         return nil;
       }
     }
@@ -174,21 +479,10 @@ RCT_EXPORT_MODULE(NamMinhTts);
       return nil;
     }
 
-    ORTSessionOptions *opts = [[ORTSessionOptions alloc] initWithError:error];
-    if (!opts) {
-      return nil;
-    }
-    if (![opts setIntraOpNumThreads:2 error:error]) {
-      return nil;
-    }
-    if (![opts setGraphOptimizationLevel:ORTGraphOptimizationLevelAll error:error]) {
-      return nil;
-    }
-
-    ORTSession *session = [[ORTSession alloc] initWithEnv:self.ortEnv
-                                                modelPath:modelPath
-                                           sessionOptions:opts
-                                                    error:error];
+    NamMinhOrtSession *session = [[NamMinhOrtSession alloc] initWithApi:_ortApi
+                                                                    env:_ortEnv
+                                                              modelPath:modelPath
+                                                                  error:error];
     if (!session) {
       return nil;
     }
@@ -324,7 +618,7 @@ RCT_EXPORT_METHOD(warmup:(NSString *)voiceKey
   NSString *resolved = [self resolveVoiceKey:voiceKey];
   dispatch_async(self.ttsQueue, ^{
     NSError *err = nil;
-    ORTSession *sess = [self sessionForVoice:resolved error:&err];
+    NamMinhOrtSession *sess = [self sessionForVoice:resolved error:&err];
     if (!sess) {
       reject(@"TTS_WARMUP_ERROR", err.localizedDescription ?: @"Không khởi tạo được giọng đọc.", err);
       return;
@@ -386,77 +680,22 @@ RCT_EXPORT_METHOD(speak:(NSString *)voiceKey
     }
 
     NSError *err = nil;
-    ORTSession *sess = [self sessionForVoice:resolved error:&err];
+    NamMinhOrtSession *sess = [self sessionForVoice:resolved error:&err];
     if (!sess) {
       reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Không tải được mô hình giọng đọc.", err);
       return;
     }
 
-    NSArray<NSString *> *inputNames = [sess inputNamesWithError:&err];
-    if (!inputNames) {
-      reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Lỗi đọc đầu vào ONNX.", err);
-      return;
-    }
-    NSSet<NSString *> *nameSet = [NSSet setWithArray:inputNames];
-
-    NSArray<NSNumber *> *seqShape = @[@1, @(count)];
-    ORTValue *tPhoneme = [[ORTValue alloc] initWithTensorData:pData elementType:ORTTensorElementDataTypeInt64 shape:seqShape error:&err];
-    ORTValue *tTone = [[ORTValue alloc] initWithTensorData:tData elementType:ORTTensorElementDataTypeInt64 shape:seqShape error:&err];
-    ORTValue *tSyl = [[ORTValue alloc] initWithTensorData:sData elementType:ORTTensorElementDataTypeInt64 shape:seqShape error:&err];
-    if (!tPhoneme || !tTone || !tSyl) {
-      reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Không tạo được tensor ONNX.", err);
-      return;
-    }
-
-    NSMutableDictionary<NSString *, ORTValue *> *inputs = [NSMutableDictionary dictionaryWithCapacity:8];
-    inputs[@"phoneme_ids"] = tPhoneme;
-    inputs[@"tone_ids"] = tTone;
-    inputs[@"syl_pos"] = tSyl;
-
-    if ([nameSet containsObject:@"voice_id"]) {
-      int64_t zero = 0;
-      NSMutableData *d = [NSMutableData dataWithBytes:&zero length:sizeof(int64_t)];
-      ORTValue *v = [[ORTValue alloc] initWithTensorData:d elementType:ORTTensorElementDataTypeInt64 shape:@[@1] error:&err];
-      if (v) inputs[@"voice_id"] = v;
-    }
-    if ([nameSet containsObject:@"speed"]) {
-      float clampedSpeed = (float)fmax(0.6, fmin(1.5, speed));
-      NSMutableData *d = [NSMutableData dataWithBytes:&clampedSpeed length:sizeof(float)];
-      ORTValue *v = [[ORTValue alloc] initWithTensorData:d elementType:ORTTensorElementDataTypeFloat shape:@[@1] error:&err];
-      if (v) inputs[@"speed"] = v;
-    }
-    if ([nameSet containsObject:@"pitch_shift"]) {
-      float zero = 0.0f;
-      NSMutableData *d = [NSMutableData dataWithBytes:&zero length:sizeof(float)];
-      ORTValue *v = [[ORTValue alloc] initWithTensorData:d elementType:ORTTensorElementDataTypeFloat shape:@[@1] error:&err];
-      if (v) inputs[@"pitch_shift"] = v;
-    }
-    if ([nameSet containsObject:@"pause"]) {
-      float clampedPause = (float)fmax(0.6, fmin(1.8, pause));
-      NSMutableData *d = [NSMutableData dataWithBytes:&clampedPause length:sizeof(float)];
-      ORTValue *v = [[ORTValue alloc] initWithTensorData:d elementType:ORTTensorElementDataTypeFloat shape:@[@1] error:&err];
-      if (v) inputs[@"pause"] = v;
-    }
-    if ([nameSet containsObject:@"stress"]) {
-      ORTValue *v = [[ORTValue alloc] initWithTensorData:stData
-                                             elementType:ORTTensorElementDataTypeFloat
-                                                   shape:@[@1, @(count), @3]
-                                                   error:&err];
-      if (v) inputs[@"stress"] = v;
-    }
-
-    NSDictionary<NSString *, ORTValue *> *outputs = [sess runWithInputs:inputs
-                                                            outputNames:[NSSet setWithObject:@"audio"]
-                                                             runOptions:nil
-                                                                  error:&err];
-    if (!outputs || !outputs[@"audio"]) {
-      reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Không tổng hợp được giọng đọc.", err);
-      return;
-    }
-
-    NSData *rawAudio = [outputs[@"audio"] tensorDataWithError:&err];
+    NSData *rawAudio = [sess synthesizeWithPhonemeData:pData
+                                              toneData:tData
+                                               sylData:sData
+                                            stressData:stData
+                                                 count:count
+                                                 speed:(float)speed
+                                                 pause:(float)pause
+                                                 error:&err];
     if (!rawAudio) {
-      reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Không đọc được dữ liệu âm thanh.", err);
+      reject(@"TTS_SPEAK_ERROR", err.localizedDescription ?: @"Không tổng hợp được giọng đọc.", err);
       return;
     }
 
@@ -663,17 +902,37 @@ const withIosTtsFilesAndPodfile = (config) =>
         fs.copyFileSync(srcBook, path.join(appSourceDir, bookName));
       }
 
+      const ortLocalDir = path.join(platformRoot, 'Vendor', 'OnnxRuntimeLocal');
+      fs.mkdirSync(ortLocalDir, { recursive: true });
+      const podspecContent = `Pod::Spec.new do |s|
+  s.name = 'OnnxRuntimeLocal'
+  s.version = '1.24.4'
+  s.summary = 'Vendored Microsoft.ML.OnnxRuntime iOS XCFramework'
+  s.homepage = 'https://github.com/microsoft/onnxruntime'
+  s.license = { :type => 'MIT' }
+  s.author = 'Microsoft'
+  s.source = { :git => 'https://github.com/microsoft/onnxruntime.git', :tag => 'v1.24.4' }
+  s.ios.deployment_target = '15.1'
+  s.vendored_frameworks = 'onnxruntime.xcframework'
+  s.static_framework = true
+  s.libraries = 'c++', 'z', 'sqlite3'
+  s.frameworks = 'Foundation', 'Accelerate', 'Security', 'SystemConfiguration', 'Network'
+  s.weak_frameworks = 'CoreML'
+end
+`;
+      fs.writeFileSync(path.join(ortLocalDir, 'OnnxRuntimeLocal.podspec'), podspecContent, 'utf8');
+
       const podfilePath = path.join(platformRoot, 'Podfile');
       if (fs.existsSync(podfilePath)) {
         let podfile = fs.readFileSync(podfilePath, 'utf8');
-        if (!podfile.includes("pod 'onnxruntime-objc'")) {
+        if (!podfile.includes("pod 'OnnxRuntimeLocal'")) {
           if (podfile.includes('use_expo_modules!')) {
             podfile = podfile.replace(
               'use_expo_modules!',
-              "use_expo_modules!\n  pod 'onnxruntime-objc', '1.30.0'"
+              "use_expo_modules!\n  pod 'OnnxRuntimeLocal', :path => './Vendor/OnnxRuntimeLocal'"
             );
           } else {
-            podfile = `${podfile.trimEnd()}\npod 'onnxruntime-objc', '1.30.0'\n`;
+            podfile = `${podfile.trimEnd()}\npod 'OnnxRuntimeLocal', :path => './Vendor/OnnxRuntimeLocal'\n`;
           }
           fs.writeFileSync(podfilePath, podfile, 'utf8');
         }
