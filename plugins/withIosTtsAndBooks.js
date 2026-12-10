@@ -39,7 +39,7 @@ const NAM_MINH_TTS_H = `#import <React/RCTBridgeModule.h>
 @end
 `;
 
-const NAM_MINH_TTS_M = `#import "NamMinhTtsModule.h"
+const NAM_MINH_TTS_M = String.raw`#import "NamMinhTtsModule.h"
 
 #import <AVFoundation/AVFoundation.h>
 #import <MediaPlayer/MediaPlayer.h>
@@ -507,10 +507,10 @@ RCT_EXPORT_MODULE(NamMinhTts);
 
 - (BOOL)ensureAudioEngineStarted:(NSError **)error {
   if (!self.audioFormat) {
-    self.audioFormat = [[AVAudioFormat alloc] initCommonFormat:AVAudioPCMFormatFloat32
-                                                    sampleRate:kSampleRate
-                                                      channels:1
-                                                   interleaved:NO];
+    self.audioFormat = [[AVAudioFormat alloc] initWithCommonFormat:AVAudioPCMFormatFloat32
+                                                        sampleRate:kSampleRate
+                                                          channels:1
+                                                       interleaved:NO];
   }
   if (!self.audioEngine) {
     self.audioEngine = [AVAudioEngine new];
