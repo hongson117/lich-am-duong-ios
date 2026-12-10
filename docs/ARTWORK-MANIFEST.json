@@ -2002,8 +2002,8 @@
     "image": "assets/logo-ui.webp",
     "width": 480,
     "height": 480,
-    "bytes": 59080,
-    "sha256": "7a560f49eca08ef9ef65f94614d4f7a7be1d99c4b965a33095e22c9d699e9e67",
+    "bytes": 43590,
+    "sha256": "5b9b5811aeb05fd8438811a758ff57188c0441a1534415349ce2ae4782b8e19c",
     "format": "webp"
   },
   "nativeImages": [
@@ -2011,24 +2011,24 @@
       "image": "assets/app-icon.png",
       "width": 1024,
       "height": 1024,
-      "bytes": 569284,
-      "sha256": "3ebc48a49e58c6b2aac774f159158a9bf2304c0bb1c856f7809c284187b8cc49",
+      "bytes": 2034104,
+      "sha256": "6d137412aeb289274767c99c92b17b5901dac5171ae7d48aa110c4f25a4ebdd5",
       "format": "png"
     },
     {
       "image": "assets/splash-logo.png",
       "width": 640,
       "height": 640,
-      "bytes": 248572,
-      "sha256": "9e87f7e2acbc45d8d61654a4a7c5de61587448dd4aa27c5a540c65330f7e6234",
+      "bytes": 928257,
+      "sha256": "f56095671a16116477d64441ca184ac3a520227a78092252a4e4e4ddf79d03bc",
       "format": "png"
     },
     {
       "image": "assets/favicon-small.png",
       "width": 64,
       "height": 64,
-      "bytes": 4808,
-      "sha256": "d51a6fd27411ccab57f24a8f47fd1581f1f62118dc81b1067a0dfa2c6e5d49a7",
+      "bytes": 11479,
+      "sha256": "a8399ef4c376ba42fb878100dbfc19219f744ea5acf811998e88e78bc0e84a57",
       "format": "png"
     }
   ]

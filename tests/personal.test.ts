@@ -9,9 +9,9 @@ test('Backup limits count Vietnamese and Chinese UTF-8 bytes consistently', () =
   assert.equal(backupBytes(value), Buffer.byteLength(value, 'utf8'));
   assert.throws(() => decodeFullBackup('道'.repeat(666667)), /quá lớn/);
 });
-test('81 chapters have source, original and original editorial explanation', () => {
+test('81 chapters expose Hán Việt, chapter-specific picture notes, poem and translation', () => {
   assert.equal(chapters.length, 81);
-  chapters.forEach((c, i) => { assert.equal(c.chapter, i + 1); assert.ok(c.original.length > 10 && c.meaning.length > 80 && c.source.startsWith('https://zh.wikisource.org/')); assert.ok(!c.original.includes('编辑')); });
+  chapters.forEach((c, i) => { assert.equal(c.chapter, i + 1); assert.ok(c.phonetic.length > 10 && c.illustration.length > 70 && c.poem.length > 40 && c.translation.length > 80 && c.source.startsWith('https://zh.wikisource.org/')); assert.ok(!/[\u3400-\u9fff]/u.test(c.phonetic)); });
   assert.ok(searchChapters('lanh dao', '', false, EMPTY_PERSONAL).length > 5);
   assert.equal(searchChapters('', '', true, { ...EMPTY_PERSONAL, favorites: [17] })[0].chapter, 17);
 });
@@ -37,4 +37,29 @@ test('Reminder queue uses UTC+7, skips elapsed reminders and respects 50-slot ca
   assert.equal(reminderPlan([m], { memorials: false, lunarDays: false, when: 'morning' }, start).length, 0);
   const before = new Date('2026-02-16T20:00:00Z');
   assert.ok(reminderPlan([], { memorials: false, lunarDays: true, when: 'morning' }, before).some(r => r.title === 'Nhắc ngày Mùng 1' && new Date(r.at).toISOString() === '2026-02-17T00:00:00.000Z'));
+});
+test('v3 backup preserves Nam Hoa Kinh favorites/notes/dailyBookMode and daoistDays reminders', () => {
+  const v3Personal = {
+    favorites: [1, 8],
+    notes: { '1': 'Đạo khả đạo' },
+    zhuangziFavorites: [1, 3, 17],
+    zhuangziNotes: { '3': 'Bào Đinh giải ngưu giữ dao sắc.' },
+    dailyBookMode: 'zhuangzi' as const,
+    readingProgress: { tao: 17, zhuangzi: 4 },
+    reminders: { memorials: false, lunarDays: false, daoistDays: true, when: 'morning' as const },
+  };
+  assert.equal(validatePersonal(v3Personal), true);
+  assert.equal(validatePersonal({ ...v3Personal, zhuangziFavorites: [23] }), false);
+  assert.equal(validatePersonal({ ...v3Personal, zhuangziNotes: { '0': 'bad' } }), false);
+  assert.equal(validatePersonal({ ...v3Personal, dailyBookMode: 'other' as unknown as 'both' }), false);
+  assert.equal(validatePersonal({ ...v3Personal, readingProgress: { tao: 82 } }), false);
+  assert.equal(validatePersonal({ ...v3Personal, readingProgress: { zhuangzi: 0 } }), false);
+
+  const decoded = decodeFullBackup(encodeFullBackup([m], v3Personal));
+  assert.deepEqual(decoded, { memorials: [m], personal: v3Personal });
+
+  const start = new Date('2026-02-15T00:00:00Z');
+  const daoQueue = reminderPlan([], v3Personal.reminders, start);
+  assert.ok(daoQueue.length > 0 && daoQueue.length <= 50);
+  assert.ok(daoQueue.some(r => r.title.includes('Đạo') || r.body.includes('Đạo giáo') || r.body.includes('Ngũ Lạp') || r.body.includes('Tam Nguyên')));
 });

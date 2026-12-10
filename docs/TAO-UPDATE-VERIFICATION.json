@@ -1,0 +1,34 @@
+{
+  "project": "D:\\công việc\\Lich van nien",
+  "status": "local changes only; not uploaded to GitHub",
+  "chapterPhonetics": 81,
+  "translationsProse": 81,
+  "translationsPoetry": 81,
+  "translator": "Nhân Tử Nguyễn Văn Thọ",
+  "translationRights": "unverified-local-only; user explicitly requested local storage",
+  "sourcePdfPages": 329,
+  "chapterIllustrations": 81,
+  "newDetailedIllustrations": 81,
+  "newDetailedIllustrationChapter": "1–81",
+  "newDetailedIllustrationBytes": 12448608,
+  "newDetailedIllustrationDimensions": [
+    640,
+    960
+  ],
+  "format": "webp",
+  "unitChecksPassed": 18,
+  "browserFlowsPassed": 9,
+  "browserViewport": "iPhone 13 (Edge headless), not a physical iPhone",
+  "checks": [
+    "TypeScript",
+    "Expo lint",
+    "Artwork count, hashes, dimensions, size budget",
+    "Web export",
+    "Content and UI tests"
+  ],
+  "publicIpaUpdated": false,
+  "verificationStatus": "passed",
+  "newDetailedScenes": 243,
+  "detailedChaptersOpenedAndDecodedInBrowser": 81,
+  "contactSheetsVisuallyReviewed": 9
+}

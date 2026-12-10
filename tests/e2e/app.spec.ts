@@ -84,7 +84,7 @@ test('Restore a valid backup and reject invalid input without data loss', async 
 });
 test('81-chapter library supports accentless search, bookmarks and persistent reflection', async ({ page }) => {
   await page.getByRole('tab', { name: 'Tĩnh tâm', exact: true }).click();
-  await expect(page.getByText('81 chương · Nguyên văn và tóm lược tiếng Việt')).toBeVisible();
+  await expect(page.getByText('81 chương · Phiên âm Hán Việt · Tranh theo từng chương')).toBeVisible();
   await page.getByRole('textbox', { name: 'Tìm chương hoặc chủ đề', exact: true }).fill('lanh dao');
   await page.getByRole('button', { name: 'Mở chương 17: Dẫn dắt để người tự làm', exact: true }).click();
   await page.getByRole('button', { name: 'Đánh dấu để đọc lại', exact: true }).click();
@@ -94,7 +94,7 @@ test('81-chapter library supports accentless search, bookmarks and persistent re
   await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await page.reload(); await page.getByRole('tab', { name: 'Tĩnh tâm', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Chỉ hiện chương đã đánh dấu', exact: true }).click();
-  await expect(page.getByText('1 chương · Nguyên văn và tóm lược tiếng Việt')).toBeVisible();
+  await expect(page.getByText('1 chương · Phiên âm Hán Việt · Tranh theo từng chương')).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/mindfulness.png' });
   await page.getByRole('button', { name: 'Mở chương 17: Dẫn dắt để người tự làm', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Ghi chú chiêm nghiệm của bạn', exact: true })).toHaveValue('Trao quyền cho người khác, không nhận hết công về mình.');

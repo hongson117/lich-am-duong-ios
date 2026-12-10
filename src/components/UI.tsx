@@ -1,6 +1,6 @@
 import { Text, systemFontFamily } from './Typography';
 import React, { PropsWithChildren } from 'react';
-import { View, Pressable, StyleSheet, Modal, ScrollView, KeyboardAvoidingView, Platform, TextInput, ViewStyle } from 'react-native';
+import { View, Pressable, StyleSheet, Modal, ScrollView, KeyboardAvoidingView, Platform, TextInput, ViewStyle, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,14 +15,20 @@ export function Button({ children, onPress, icon, secondary = false, disabled = 
   return <Pressable accessibilityRole="button" accessibilityLabel={label || undefined} onPress={onPress} disabled={disabled} style={({ pressed }) => [s.button, secondary && s.secondary, disabled && { opacity: .4 }, pressed && { opacity: .75, transform: [{ scale: .99 }] }]}>{icon && <Icon name={icon} size={19} color={secondary ? C.ink : '#fff'} />}<Text style={[s.buttonText, secondary && { color: C.ink }]}>{children}</Text></Pressable>;
 }
 export function Chip({ children, color = C.green, bg = C.pale }: PropsWithChildren<{ color?: string; bg?: string }>) { return <View style={[s.chip, { backgroundColor: bg }]}><Text style={{ color, fontSize: 12, fontWeight: '600' }}>{children}</Text></View>; }
-export function Card({ children, style }: PropsWithChildren<{ style?: ViewStyle }>) { return <View style={[s.card, style]}>{children}</View>; }
+export function Card({ children, style, testID }: PropsWithChildren<{ style?: ViewStyle; testID?: string }>) { return <View testID={testID} style={[s.card, style]}>{children}</View>; }
 export function Section({ title, action, onPress }: { title: string; action?: string; onPress?: () => void }) { return <View style={s.section}><Text style={s.sectionTitle}>{title}</Text>{action && <Pressable accessibilityRole="button" onPress={onPress} style={{ paddingVertical: 10, paddingLeft: 10 }}><Text style={s.link}>{action}  ›</Text></Pressable>}</View>; }
-export function Sheet({ visible, title, onClose, children }: PropsWithChildren<{ visible: boolean; title: string; onClose: () => void }>) {
+export function Sheet({ visible, title, onClose, dismissOnBackdrop = true, children }: PropsWithChildren<{ visible: boolean; title: string; onClose: () => void; dismissOnBackdrop?: boolean }>) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const sheetMaxWidth = width >= 720 ? 740 : 540;
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
     <KeyboardAvoidingView style={s.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Đóng cửa sổ" onPress={onClose} style={StyleSheet.absoluteFill} />
-      <View style={[s.sheet, { paddingBottom: Math.max(insets.bottom, 20), marginTop: insets.top + 20 }]} accessibilityViewIsModal>
+      {dismissOnBackdrop ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Đóng cửa sổ" onPress={onClose} style={StyleSheet.absoluteFill} />
+      ) : (
+        <View style={StyleSheet.absoluteFill} />
+      )}
+      <View style={[s.sheet, { maxWidth: sheetMaxWidth, paddingBottom: Math.max(insets.bottom, 20), marginTop: insets.top + 20 }]} accessibilityViewIsModal>
         <View style={s.handle} /><View style={[s.row, { paddingHorizontal: 22, marginBottom: 10 }]}><Text style={s.sectionTitle}>{title}</Text><IconButton name="close" label="Đóng" onPress={onClose} /></View>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 12, gap: 16 }}>{children}</ScrollView>
       </View>

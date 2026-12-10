@@ -98,3 +98,7 @@ python -X utf8 scripts/verify-tao.py docs/sources/tao-source.html
 ## Tài liệu nguồn
 
 Xem `docs/SOURCES.md`, `docs/DESIGN-PROMPTS.json` và `docs/THIRD_PARTY_NOTICES.md`. Quyền đối với nguyên tác Đạo Đức Kinh không đồng nghĩa có quyền sao chép mọi bản dịch hiện đại; dự án dùng nguyên văn cổ và nội dung tiếng Việt mới biên soạn.
+
+## Đạo Đức Kinh: 81 tranh chi tiết, 243 cảnh
+
+Bản cục bộ có đủ phiên âm Hán Việt và tranh ba cảnh riêng cho 81 chương. Tổng bộ tranh chi tiết WebP mới 12.45 MB, kích thước 640×960 mỗi ảnh. Xem docs/TAO-CONTENT-UPDATE.md. Bản dịch Nguyễn Văn Thọ từ PDF người dùng cung cấp chỉ lưu cục bộ và bị Git bỏ qua; không nằm trong bản public.

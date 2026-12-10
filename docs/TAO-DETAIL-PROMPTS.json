@@ -1,0 +1,731 @@
+[
+  {
+    "chapter": 1,
+    "prompt": "Use case: illustration-story. Asset type: detailed chapter illustration for Vietnamese iOS app Lịch Âm Dương, Dao De Jing chapter 1. Create ONE tall editorial painting as a triptych of THREE clearly separated equal horizontal scenes stacked vertically with narrow warm ivory gutters, aspect 2:3. Input reference is STYLE ONLY: refined painted jade mountain landscape, delicate warm cream paper grain, emerald bamboo, apricot sunrise. This is a poetic educational visual explanation of chapter 1, NOT a generic landscape. Top scene: a humble person in simple linen standing before a winding path disappearing into ungraspable mist, a small EMPTY unlettered wooden sign beside the path, mountains continue far beyond it: words cannot encompass the Way. Middle scene: in one continuous panorama a single spring feeds a stream, a seed sprouts into a tree, small birds and grasses arise around the source; quiet-to-manifest life, no magical glowing effects. Bottom scene: same single mountain reflected in still water, one side soft mist and open space, one side intricate bamboo leaves and rock textures, both seamlessly one landscape, a subtle natural gap between rocks opening toward dawn: different perspectives share one source. Small figures only, elegant comprehensible storytelling, generous negative space, richly detailed yet calm, mature painterly illustration. NO TEXT whatsoever, NO letters, NO Chinese characters, NO numbers, NO labels, NO calligraphy, NO watermark, no UI. Final 1024x1536 portrait.\n",
+    "scenes": [
+      "Words cannot encompass the Way",
+      "One source nourishes many forms of life",
+      "Different perspectives share one source"
+    ]
+  },
+  {
+    "chapter": 2,
+    "scenes": [
+      "A mountain valley with a bright sunlit slope and a shaded slope reflected in the same pond.",
+      "A bent and a straight branch, long and short reeds, growing side by side as complementary forms.",
+      "A humble gardener finishes a shared garden path and steps aside while other people freely enjoy it."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 2. TOP scene: A mountain valley with a bright sunlit slope and a shaded slope reflected in the same pond. MIDDLE scene: A bent and a straight branch, long and short reeds, growing side by side as complementary forms. BOTTOM scene: A humble gardener finishes a shared garden path and steps aside while other people freely enjoy it."
+  },
+  {
+    "chapter": 3,
+    "scenes": [
+      "A village market display of glittering treasures attracts a tense jostling crowd; no violence.",
+      "A village elder quietly provides ordinary rice bowls and water rather than displaying rank or jewels.",
+      "Families tend a simple shared vegetable garden with enough food and peaceful faces."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 3. TOP scene: A village market display of glittering treasures attracts a tense jostling crowd; no violence. MIDDLE scene: A village elder quietly provides ordinary rice bowls and water rather than displaying rank or jewels. BOTTOM scene: Families tend a simple shared vegetable garden with enough food and peaceful faces."
+  },
+  {
+    "chapter": 4,
+    "scenes": [
+      "A broad empty clay vessel receives a thin stream without overflowing; open pale space.",
+      "An artisan smooths a sharp wooden edge and gently untangles a knotted cord.",
+      "Soft sunlight diffuses through dust into a peaceful valley, joining rather than dazzling."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 4. TOP scene: A broad empty clay vessel receives a thin stream without overflowing; open pale space. MIDDLE scene: An artisan smooths a sharp wooden edge and gently untangles a knotted cord. BOTTOM scene: Soft sunlight diffuses through dust into a peaceful valley, joining rather than dazzling."
+  },
+  {
+    "chapter": 5,
+    "scenes": [
+      "Sunlight and rain fall equally over wild grass and cultivated plants, no favored human figure.",
+      "A traditional bamboo and wooden bellows is shown clearly with a useful hollow center beside a rural hearth.",
+      "A person sits quietly between an open doorway and green garden, resting from excessive speech."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 5. TOP scene: Sunlight and rain fall equally over wild grass and cultivated plants, no favored human figure. MIDDLE scene: A traditional bamboo and wooden bellows is shown clearly with a useful hollow center beside a rural hearth. BOTTOM scene: A person sits quietly between an open doorway and green garden, resting from excessive speech."
+  },
+  {
+    "chapter": 6,
+    "scenes": [
+      "A shaded mountain hollow shelters a clear spring that continues to flow.",
+      "Water emerges softly through a natural rocky opening, nourishing roots and ferns.",
+      "The stream reaches young rice fields and living plants, a quiet enduring source rather than magic."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 6. TOP scene: A shaded mountain hollow shelters a clear spring that continues to flow. MIDDLE scene: Water emerges softly through a natural rocky opening, nourishing roots and ferns. BOTTOM scene: The stream reaches young rice fields and living plants, a quiet enduring source rather than magic."
+  },
+  {
+    "chapter": 7,
+    "scenes": [
+      "Sun and earth quietly sustain a rural landscape across the dawn horizon.",
+      "A traveler steps behind to let a tired companion cross a narrow bridge first.",
+      "The same traveler is welcomed naturally by neighbors in a thriving courtyard, kindness without a transaction."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 7. TOP scene: Sun and earth quietly sustain a rural landscape across the dawn horizon. MIDDLE scene: A traveler steps behind to let a tired companion cross a narrow bridge first. BOTTOM scene: The same traveler is welcomed naturally by neighbors in a thriving courtyard, kindness without a transaction."
+  },
+  {
+    "chapter": 8,
+    "scenes": [
+      "Clear water flows around a hard rock instead of colliding with it.",
+      "The water moves to low ground and nourishes tender shoots in a rice field.",
+      "A person shares a plain bowl of water with a neighbor at the stream edge, both calm and equal."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 8. TOP scene: Clear water flows around a hard rock instead of colliding with it. MIDDLE scene: The water moves to low ground and nourishes tender shoots in a rice field. BOTTOM scene: A person shares a plain bowl of water with a neighbor at the stream edge, both calm and equal."
+  },
+  {
+    "chapter": 9,
+    "scenes": [
+      "A hand tilts a small teapot toward a cup already nearly full; a drop pauses at the rim.",
+      "A sharp tool and a heavy chest rest unused, beside a worker noticing the weight of excess.",
+      "After completing a woven basket, the worker puts the tools down and rests on a peaceful veranda."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 9. TOP scene: A hand tilts a small teapot toward a cup already nearly full; a drop pauses at the rim. MIDDLE scene: A sharp tool and a heavy chest rest unused, beside a worker noticing the weight of excess. BOTTOM scene: After completing a woven basket, the worker puts the tools down and rests on a peaceful veranda."
+  },
+  {
+    "chapter": 10,
+    "scenes": [
+      "A person calmly holds a small bird with open cupped hands, not gripping it.",
+      "A mature bamboo gives shade to a young shoot with open sky above.",
+      "The hands open as the healthy bird takes flight, care completed without possession."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 10. TOP scene: A person calmly holds a small bird with open cupped hands, not gripping it. MIDDLE scene: A mature bamboo gives shade to a young shoot with open sky above. BOTTOM scene: The hands open as the healthy bird takes flight, care completed without possession."
+  },
+  {
+    "chapter": 11,
+    "scenes": [
+      "A wooden cart wheel has many spokes meeting a clearly open center.",
+      "A potter forms a clay bowl around an empty useful interior.",
+      "Light enters through a cottage doorway and window, the empty openings making the room livable."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 11. TOP scene: A wooden cart wheel has many spokes meeting a clearly open center. MIDDLE scene: A potter forms a clay bowl around an empty useful interior. BOTTOM scene: Light enters through a cottage doorway and window, the empty openings making the room livable."
+  },
+  {
+    "chapter": 12,
+    "scenes": [
+      "A crowded market offers dazzling colors, musical instruments and elaborate dishes, overstimulation without text.",
+      "A traveler turns gently away from the distracting display and returns to a quiet cottage.",
+      "A simple bowl of rice and vegetables is shared in soft natural light, bodily nourishment and calm."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 12. TOP scene: A crowded market offers dazzling colors, musical instruments and elaborate dishes, overstimulation without text. MIDDLE scene: A traveler turns gently away from the distracting display and returns to a quiet cottage. BOTTOM scene: A simple bowl of rice and vegetables is shared in soft natural light, bodily nourishment and calm."
+  },
+  {
+    "chapter": 13,
+    "scenes": [
+      "A small wooden boat is rocked gently by two opposing ripples, no danger.",
+      "A traveler sees a grand empty pedestal and a discarded ceremonial ribbon but keeps a modest posture.",
+      "The boat rests steadily on clear water, the traveler sitting grounded and at ease."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 13. TOP scene: A small wooden boat is rocked gently by two opposing ripples, no danger. MIDDLE scene: A traveler sees a grand empty pedestal and a discarded ceremonial ribbon but keeps a modest posture. BOTTOM scene: The boat rests steadily on clear water, the traveler sitting grounded and at ease."
+  },
+  {
+    "chapter": 14,
+    "scenes": [
+      "A person looks toward a mountain dissolving into pale mist, the form not fully graspable.",
+      "A close quiet reed bed stirs with a breeze that cannot be seen directly.",
+      "A path joins ancient weathered stones and fresh leaves, continuity beyond what can be held."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 14. TOP scene: A person looks toward a mountain dissolving into pale mist, the form not fully graspable. MIDDLE scene: A close quiet reed bed stirs with a breeze that cannot be seen directly. BOTTOM scene: A path joins ancient weathered stones and fresh leaves, continuity beyond what can be held."
+  },
+  {
+    "chapter": 15,
+    "scenes": [
+      "A cautious traveler tests a shallow stream crossing with a walking stick.",
+      "A cloudy pool is left undisturbed as sediment slowly settles at the bottom.",
+      "The same pool becomes clear and reflects bamboo, a person patiently waiting beside it."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 15. TOP scene: A cautious traveler tests a shallow stream crossing with a walking stick. MIDDLE scene: A cloudy pool is left undisturbed as sediment slowly settles at the bottom. BOTTOM scene: The same pool becomes clear and reflects bamboo, a person patiently waiting beside it."
+  },
+  {
+    "chapter": 16,
+    "scenes": [
+      "Many green plants rise energetically around the roots of an old tree.",
+      "Fallen leaves drift back toward the roots beside a still pond.",
+      "A person sits quietly watching new buds and old leaves together, understanding return and renewal."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 16. TOP scene: Many green plants rise energetically around the roots of an old tree. MIDDLE scene: Fallen leaves drift back toward the roots beside a still pond. BOTTOM scene: A person sits quietly watching new buds and old leaves together, understanding return and renewal."
+  },
+  {
+    "chapter": 17,
+    "scenes": [
+      "A gardener prepares soil, water and a low open gate without a commanding pose.",
+      "Neighbors each work freely in a flourishing village garden, the gardener unobtrusive in the background.",
+      "People enjoy the harvest together while the watering can is quietly set aside."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 17. TOP scene: A gardener prepares soil, water and a low open gate without a commanding pose. MIDDLE scene: Neighbors each work freely in a flourishing village garden, the gardener unobtrusive in the background. BOTTOM scene: People enjoy the harvest together while the watering can is quietly set aside."
+  },
+  {
+    "chapter": 18,
+    "scenes": [
+      "An old tree shows exposed living roots and a branch dressed in ornamental ribbons.",
+      "A family courtyard has people facing apart while ornate empty ceremonial objects occupy the center.",
+      "The people turn toward one another and care for the tree roots and shared meal, attention returning to substance."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 18. TOP scene: An old tree shows exposed living roots and a branch dressed in ornamental ribbons. MIDDLE scene: A family courtyard has people facing apart while ornate empty ceremonial objects occupy the center. BOTTOM scene: The people turn toward one another and care for the tree roots and shared meal, attention returning to substance."
+  },
+  {
+    "chapter": 19,
+    "scenes": [
+      "An uncarved wooden block lies beside elaborate carved trinkets on a bamboo table.",
+      "A person gently sets the decorative possessions aside, keeping a plain cloth and clay bowl.",
+      "The uncarved wood, a modest meal and open countryside form a calm simple life."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 19. TOP scene: An uncarved wooden block lies beside elaborate carved trinkets on a bamboo table. MIDDLE scene: A person gently sets the decorative possessions aside, keeping a plain cloth and clay bowl. BOTTOM scene: The uncarved wood, a modest meal and open countryside form a calm simple life."
+  },
+  {
+    "chapter": 20,
+    "scenes": [
+      "A busy village square filled with people moving toward a bright display, no written signs.",
+      "One modest traveler chooses a quiet narrow path toward a natural spring.",
+      "The traveler drinks from the spring in a spacious peaceful valley, independent without contempt for others."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 20. TOP scene: A busy village square filled with people moving toward a bright display, no written signs. MIDDLE scene: One modest traveler chooses a quiet narrow path toward a natural spring. BOTTOM scene: The traveler drinks from the spring in a spacious peaceful valley, independent without contempt for others."
+  },
+  {
+    "chapter": 21,
+    "scenes": [
+      "A tiny living seed is held within a clear dew drop on a leaf, subtle not magical.",
+      "Soft mist partly hides roots and the emerging shoot, life real even when its source is elusive.",
+      "The shoot grows among many plants illuminated by gentle dawn, visible life following an unseen source."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 21. TOP scene: A tiny living seed is held within a clear dew drop on a leaf, subtle not magical. MIDDLE scene: Soft mist partly hides roots and the emerging shoot, life real even when its source is elusive. BOTTOM scene: The shoot grows among many plants illuminated by gentle dawn, visible life following an unseen source."
+  },
+  {
+    "chapter": 22,
+    "scenes": [
+      "A supple bamboo bends deeply in wind while a brittle dry branch lies broken nearby.",
+      "Rainwater fills a low hollow in the earth while a high dry rock sheds the water.",
+      "The bamboo returns upright in calm light, a humble person standing beside it without self-display."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 22. TOP scene: A supple bamboo bends deeply in wind while a brittle dry branch lies broken nearby. MIDDLE scene: Rainwater fills a low hollow in the earth while a high dry rock sheds the water. BOTTOM scene: The bamboo returns upright in calm light, a humble person standing beside it without self-display."
+  },
+  {
+    "chapter": 23,
+    "scenes": [
+      "A strong passing gust moves tall grass over the valley.",
+      "A sudden rain shower crosses the mountains and begins to fade.",
+      "The sky opens and the grass rests again, a person walking quietly without grand gestures."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 23. TOP scene: A strong passing gust moves tall grass over the valley. MIDDLE scene: A sudden rain shower crosses the mountains and begins to fade. BOTTOM scene: The sky opens and the grass rests again, a person walking quietly without grand gestures."
+  },
+  {
+    "chapter": 24,
+    "scenes": [
+      "A person rises awkwardly onto tiptoe to reach beyond a safe balanced posture, no injury.",
+      "One stepping stone lies too far from an otherwise well-spaced line across a shallow stream.",
+      "A traveler uses the naturally spaced stones with relaxed steady steps and reaches the bank."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 24. TOP scene: A person rises awkwardly onto tiptoe to reach beyond a safe balanced posture, no injury. MIDDLE scene: One stepping stone lies too far from an otherwise well-spaced line across a shallow stream. BOTTOM scene: A traveler uses the naturally spaced stones with relaxed steady steps and reaches the bank."
+  },
+  {
+    "chapter": 25,
+    "scenes": [
+      "A vast dawn landscape of earth, mountains and sky before any human settlement is visible.",
+      "A small traveler follows a winding river through the great landscape, part of its scale.",
+      "Earth, sky and flowing water continue seamlessly around a modest cottage, natural self-unfolding order."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 25. TOP scene: A vast dawn landscape of earth, mountains and sky before any human settlement is visible. MIDDLE scene: A small traveler follows a winding river through the great landscape, part of its scale. BOTTOM scene: Earth, sky and flowing water continue seamlessly around a modest cottage, natural self-unfolding order."
+  },
+  {
+    "chapter": 26,
+    "scenes": [
+      "A broad solid rock anchors a small balanced stone cairn beside rushing water.",
+      "A traveler pauses beside a carefully packed load rather than rushing into the stream.",
+      "The traveler walks calmly along a stable path while water moves quickly below, stillness guiding motion."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 26. TOP scene: A broad solid rock anchors a small balanced stone cairn beside rushing water. MIDDLE scene: A traveler pauses beside a carefully packed load rather than rushing into the stream. BOTTOM scene: The traveler walks calmly along a stable path while water moves quickly below, stillness guiding motion."
+  },
+  {
+    "chapter": 27,
+    "scenes": [
+      "A skilled traveler follows a forest path with almost no visible footprints.",
+      "An artisan repairs a plain wooden joint without conspicuous hardware.",
+      "A quiet teacher welcomes two different learners into an open village veranda, nobody left outside."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 27. TOP scene: A skilled traveler follows a forest path with almost no visible footprints. MIDDLE scene: An artisan repairs a plain wooden joint without conspicuous hardware. BOTTOM scene: A quiet teacher welcomes two different learners into an open village veranda, nobody left outside."
+  },
+  {
+    "chapter": 28,
+    "scenes": [
+      "A strong mature bamboo bends protectively around delicate young shoots.",
+      "Bright and shaded halves of a stream meet in the low receptive channel.",
+      "An uncarved wooden block sits beside the living bamboo, strength preserving humble simplicity."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 28. TOP scene: A strong mature bamboo bends protectively around delicate young shoots. MIDDLE scene: Bright and shaded halves of a stream meet in the low receptive channel. BOTTOM scene: An uncarved wooden block sits beside the living bamboo, strength preserving humble simplicity."
+  },
+  {
+    "chapter": 29,
+    "scenes": [
+      "A thriving valley has many streams taking their own natural paths.",
+      "A gardener tries to gather loose flowing water with tightly closed hands; it slips away harmlessly.",
+      "The hands open beside set-down garden gloves, the streams continue freely and nourish the valley."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 29. TOP scene: A thriving valley has many streams taking their own natural paths. MIDDLE scene: A gardener tries to gather loose flowing water with tightly closed hands; it slips away harmlessly. BOTTOM scene: The hands open beside set-down garden gloves, the streams continue freely and nourish the valley."
+  },
+  {
+    "chapter": 30,
+    "scenes": [
+      "An abandoned wooden spear shaft rests harmlessly beside bare thorny ground after conflict, no people harmed.",
+      "A farmer turns toward an ordinary plow and carefully works recovering soil.",
+      "New green shoots reclaim the ground, the farmer lays the tools down when the work is done."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 30. TOP scene: An abandoned wooden spear shaft rests harmlessly beside bare thorny ground after conflict, no people harmed. MIDDLE scene: A farmer turns toward an ordinary plow and carefully works recovering soil. BOTTOM scene: New green shoots reclaim the ground, the farmer lays the tools down when the work is done."
+  },
+  {
+    "chapter": 31,
+    "scenes": [
+      "A sheathed old weapon lies respectfully wrapped and unused in a quiet courtyard.",
+      "White lotus flowers float on still water beside an aged wall, solemn remembrance.",
+      "Neighbors bow their heads in quiet mourning at the pond, no triumph, no bodies or combat."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 31. TOP scene: A sheathed old weapon lies respectfully wrapped and unused in a quiet courtyard. MIDDLE scene: White lotus flowers float on still water beside an aged wall, solemn remembrance. BOTTOM scene: Neighbors bow their heads in quiet mourning at the pond, no triumph, no bodies or combat."
+  },
+  {
+    "chapter": 32,
+    "scenes": [
+      "An uncarved piece of wood rests among natural rocks and a mountain spring.",
+      "Small streams converge without barriers toward a broad low river.",
+      "A craftsperson stops carving at a simple useful shape, looking toward the freely flowing water."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 32. TOP scene: An uncarved piece of wood rests among natural rocks and a mountain spring. MIDDLE scene: Small streams converge without barriers toward a broad low river. BOTTOM scene: A craftsperson stops carving at a simple useful shape, looking toward the freely flowing water."
+  },
+  {
+    "chapter": 33,
+    "scenes": [
+      "A person studies the varied expressions of companions at a village gathering.",
+      "The person then looks closely at their own reflection in a still pond.",
+      "They set down a heavy bag beside a modest home and stand calmly, self-knowledge and enough."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 33. TOP scene: A person studies the varied expressions of companions at a village gathering. MIDDLE scene: The person then looks closely at their own reflection in a still pond. BOTTOM scene: They set down a heavy bag beside a modest home and stand calmly, self-knowledge and enough."
+  },
+  {
+    "chapter": 34,
+    "scenes": [
+      "A broad river flows in both directions across an expansive valley composition.",
+      "Water nourishes fields, trees and villages on both banks without barriers.",
+      "A humble riverside caretaker steps aside as many lives flourish, no throne or ownership symbols."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 34. TOP scene: A broad river flows in both directions across an expansive valley composition. MIDDLE scene: Water nourishes fields, trees and villages on both banks without barriers. BOTTOM scene: A humble riverside caretaker steps aside as many lives flourish, no throne or ownership symbols."
+  },
+  {
+    "chapter": 35,
+    "scenes": [
+      "A traveler passes lively music and food in a village courtyard, pleasant but temporary.",
+      "The traveler stops by a plain cottage window with a simple clay teapot and warm cup.",
+      "The quiet tea setting remains as evening falls, steady nourishment without spectacle."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 35. TOP scene: A traveler passes lively music and food in a village courtyard, pleasant but temporary. MIDDLE scene: The traveler stops by a plain cottage window with a simple clay teapot and warm cup. BOTTOM scene: The quiet tea setting remains as evening falls, steady nourishment without spectacle."
+  },
+  {
+    "chapter": 36,
+    "scenes": [
+      "A reed bends gently while a rigid dry branch snaps under natural wind, no people injured.",
+      "Water curves slowly around a large hard stone and keeps moving.",
+      "A small fish remains safely in its deep shaded pool, strength kept discreetly within its proper place."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 36. TOP scene: A reed bends gently while a rigid dry branch snaps under natural wind, no people injured. MIDDLE scene: Water curves slowly around a large hard stone and keeps moving. BOTTOM scene: A small fish remains safely in its deep shaded pool, strength kept discreetly within its proper place."
+  },
+  {
+    "chapter": 37,
+    "scenes": [
+      "A farmer opens a small irrigation channel and prepares good growing conditions.",
+      "The farmer rests in shade while the rice grows in sunlight and rain.",
+      "A flourishing field fills the landscape, an empty watering can set aside, non-forcing care."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 37. TOP scene: A farmer opens a small irrigation channel and prepares good growing conditions. MIDDLE scene: The farmer rests in shade while the rice grows in sunlight and rain. BOTTOM scene: A flourishing field fills the landscape, an empty watering can set aside, non-forcing care."
+  },
+  {
+    "chapter": 38,
+    "scenes": [
+      "A plain bowl of seeds is quietly protected by natural cloth.",
+      "An ornate empty frame and ceremonial ornaments stand apart from the living seeds.",
+      "A gardener tends the emerging plants without displaying a badge or rank, inner substance over performance."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 38. TOP scene: A plain bowl of seeds is quietly protected by natural cloth. MIDDLE scene: An ornate empty frame and ceremonial ornaments stand apart from the living seeds. BOTTOM scene: A gardener tends the emerging plants without displaying a badge or rank, inner substance over performance."
+  },
+  {
+    "chapter": 39,
+    "scenes": [
+      "Roots spread through low earth and hold a tall healthy tree.",
+      "The tree supports birds, shade and young plants, every part depending on the whole.",
+      "A village leader stands among ordinary workers at the tree roots, remembering humble foundations."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 39. TOP scene: Roots spread through low earth and hold a tall healthy tree. MIDDLE scene: The tree supports birds, shade and young plants, every part depending on the whole. BOTTOM scene: A village leader stands among ordinary workers at the tree roots, remembering humble foundations."
+  },
+  {
+    "chapter": 40,
+    "scenes": [
+      "A winding stream appears to move away through the valley.",
+      "Its loop bends back toward its source near young green leaves.",
+      "A tender flexible shoot grows beside a hard rock, return and softness as living movements."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 40. TOP scene: A winding stream appears to move away through the valley. MIDDLE scene: Its loop bends back toward its source near young green leaves. BOTTOM scene: A tender flexible shoot grows beside a hard rock, return and softness as living movements."
+  },
+  {
+    "chapter": 41,
+    "scenes": [
+      "A shaded narrow trail seems dim and unpromising at first.",
+      "A patient traveler follows it while other distant travelers pause skeptically, no ridicule text.",
+      "The trail opens to a luminous meadow, plain useful objects quietly revealing hidden worth."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 41. TOP scene: A shaded narrow trail seems dim and unpromising at first. MIDDLE scene: A patient traveler follows it while other distant travelers pause skeptically, no ridicule text. BOTTOM scene: The trail opens to a luminous meadow, plain useful objects quietly revealing hidden worth."
+  },
+  {
+    "chapter": 42,
+    "scenes": [
+      "A single mountain spring becomes two small streams, the composition clearly shows the branching.",
+      "The two streams flow around opposite sides of an island, one lit and one shaded.",
+      "They rejoin around a young tree and fertile plants, harmony growing through differences."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 42. TOP scene: A single mountain spring becomes two small streams, the composition clearly shows the branching. MIDDLE scene: The two streams flow around opposite sides of an island, one lit and one shaded. BOTTOM scene: They rejoin around a young tree and fertile plants, harmony growing through differences."
+  },
+  {
+    "chapter": 43,
+    "scenes": [
+      "A fine vine approaches a tiny opening in an old stone wall.",
+      "The soft vine passes through the narrow gap without breaking the wall.",
+      "The vine blooms on the other side in open light, quiet effectiveness rather than force."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 43. TOP scene: A fine vine approaches a tiny opening in an old stone wall. MIDDLE scene: The soft vine passes through the narrow gap without breaking the wall. BOTTOM scene: The vine blooms on the other side in open light, quiet effectiveness rather than force."
+  },
+  {
+    "chapter": 44,
+    "scenes": [
+      "A traveler weighs a heavy bag of possessions while their body looks tired, no illness or danger.",
+      "They put down the excess and keep one modest basket beside a small cottage.",
+      "Resting in the cared-for garden, they enjoy enough without further grasping."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 44. TOP scene: A traveler weighs a heavy bag of possessions while their body looks tired, no illness or danger. MIDDLE scene: They put down the excess and keep one modest basket beside a small cottage. BOTTOM scene: Resting in the cared-for garden, they enjoy enough without further grasping."
+  },
+  {
+    "chapter": 45,
+    "scenes": [
+      "An irregular hand-thrown clay vessel has a slightly imperfect rim.",
+      "The vessel nevertheless holds clear water and supports a beautiful green sprig.",
+      "A humble potter works calmly without polished display, useful wholeness beyond appearances."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 45. TOP scene: An irregular hand-thrown clay vessel has a slightly imperfect rim. MIDDLE scene: The vessel nevertheless holds clear water and supports a beautiful green sprig. BOTTOM scene: A humble potter works calmly without polished display, useful wholeness beyond appearances."
+  },
+  {
+    "chapter": 46,
+    "scenes": [
+      "Resting horses and ordinary farming tools replace a tense empty parade ground, no combat.",
+      "A person looks at many unnecessary baskets, then turns back to one bowl of rice and ripe fruit.",
+      "A peaceful family enjoys the simple meal before green fields, contentment easing conflict."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 46. TOP scene: Resting horses and ordinary farming tools replace a tense empty parade ground, no combat. MIDDLE scene: A person looks at many unnecessary baskets, then turns back to one bowl of rice and ripe fruit. BOTTOM scene: A peaceful family enjoys the simple meal before green fields, contentment easing conflict."
+  },
+  {
+    "chapter": 47,
+    "scenes": [
+      "A cottage window frames a distant broad sky and valley.",
+      "A tiny water bowl on the sill reflects that vast sky.",
+      "A person observes quietly from the room, seeing a great pattern within what is near."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 47. TOP scene: A cottage window frames a distant broad sky and valley. MIDDLE scene: A tiny water bowl on the sill reflects that vast sky. BOTTOM scene: A person observes quietly from the room, seeing a great pattern within what is near."
+  },
+  {
+    "chapter": 48,
+    "scenes": [
+      "A student's table gradually fills with books and tools, all books blank and unreadable.",
+      "The same person sets unnecessary tools and clutter aside from a courtyard.",
+      "The cleared courtyard has open breathing space, a simple useful task accomplished without strain."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 48. TOP scene: A student's table gradually fills with books and tools, all books blank and unreadable. MIDDLE scene: The same person sets unnecessary tools and clutter aside from a courtyard. BOTTOM scene: The cleared courtyard has open breathing space, a simple useful task accomplished without strain."
+  },
+  {
+    "chapter": 49,
+    "scenes": [
+      "Several different little streams approach a broad low stone basin.",
+      "The basin receives them equally, different wildflowers thriving around its rim.",
+      "A person shares clear water with several different neighbors in equal plain bowls."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 49. TOP scene: Several different little streams approach a broad low stone basin. MIDDLE scene: The basin receives them equally, different wildflowers thriving around its rim. BOTTOM scene: A person shares clear water with several different neighbors in equal plain bowls."
+  },
+  {
+    "chapter": 50,
+    "scenes": [
+      "A fresh shoot grows beside an old fallen leaf and decaying branch.",
+      "A traveler notices the fragile shoot and loosens a tight protective grip, no danger.",
+      "The healthy plant grows in open air, natural life cycles accepted without obsessive holding."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 50. TOP scene: A fresh shoot grows beside an old fallen leaf and decaying branch. MIDDLE scene: A traveler notices the fragile shoot and loosens a tight protective grip, no danger. BOTTOM scene: The healthy plant grows in open air, natural life cycles accepted without obsessive holding."
+  },
+  {
+    "chapter": 51,
+    "scenes": [
+      "A seed rests in nourishing earth as rain reaches it.",
+      "A varied group of plants grows beneath a mature tree's protective shade.",
+      "The tree gives space and light without enclosing the young plants, nurture without ownership."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 51. TOP scene: A seed rests in nourishing earth as rain reaches it. MIDDLE scene: A varied group of plants grows beneath a mature tree's protective shade. BOTTOM scene: The tree gives space and light without enclosing the young plants, nurture without ownership."
+  },
+  {
+    "chapter": 52,
+    "scenes": [
+      "A hidden mountain spring appears among exposed roots.",
+      "The spring feeds a stream that reaches many small branches and distant fields.",
+      "A traveler follows the water back toward the source and rests quietly, returning from branches to root."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 52. TOP scene: A hidden mountain spring appears among exposed roots. MIDDLE scene: The spring feeds a stream that reaches many small branches and distant fields. BOTTOM scene: A traveler follows the water back toward the source and rests quietly, returning from branches to root."
+  },
+  {
+    "chapter": 53,
+    "scenes": [
+      "A broad smooth village path leads naturally past fertile fields.",
+      "A tempting short rough trail cuts across delicate seedlings, with a footprint stopped before damage.",
+      "A person chooses the ordinary broad path and passes modest well-kept houses rather than excessive display."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 53. TOP scene: A broad smooth village path leads naturally past fertile fields. MIDDLE scene: A tempting short rough trail cuts across delicate seedlings, with a footprint stopped before damage. BOTTOM scene: A person chooses the ordinary broad path and passes modest well-kept houses rather than excessive display."
+  },
+  {
+    "chapter": 54,
+    "scenes": [
+      "A person carefully tends roots around one young tree.",
+      "The healthy garden expands to a family courtyard and neighboring plots.",
+      "The wider village and fields flourish in connected circles, cultivation spreading from near to far."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 54. TOP scene: A person carefully tends roots around one young tree. MIDDLE scene: The healthy garden expands to a family courtyard and neighboring plots. BOTTOM scene: The wider village and fields flourish in connected circles, cultivation spreading from near to far."
+  },
+  {
+    "chapter": 55,
+    "scenes": [
+      "A tender bamboo shoot carries fresh dew in gentle dawn light.",
+      "Its soft leaves move freely in a light breeze, protected by healthy natural surroundings.",
+      "A simple human figure rests with relaxed open hands beside the shoot, vitality without forced effort."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 55. TOP scene: A tender bamboo shoot carries fresh dew in gentle dawn light. MIDDLE scene: Its soft leaves move freely in a light breeze, protected by healthy natural surroundings. BOTTOM scene: A simple human figure rests with relaxed open hands beside the shoot, vitality without forced effort."
+  },
+  {
+    "chapter": 56,
+    "scenes": [
+      "A person begins to speak in an animated courtyard, then pauses softly.",
+      "They sit quietly in a shaded bamboo grove, sharp light becoming diffused.",
+      "A clear stream and one falling leaf fill the calm scene, understanding without loud display."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 56. TOP scene: A person begins to speak in an animated courtyard, then pauses softly. MIDDLE scene: They sit quietly in a shaded bamboo grove, sharp light becoming diffused. BOTTOM scene: A clear stream and one falling leaf fill the calm scene, understanding without loud display."
+  },
+  {
+    "chapter": 57,
+    "scenes": [
+      "A rice field has too many small barriers blocking the irrigation water.",
+      "A careful farmer removes only the unnecessary barriers and leaves useful channels.",
+      "Water distributes evenly through thriving plots while the farmer stands unobtrusively to the side."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 57. TOP scene: A rice field has too many small barriers blocking the irrigation water. MIDDLE scene: A careful farmer removes only the unnecessary barriers and leaves useful channels. BOTTOM scene: Water distributes evenly through thriving plots while the farmer stands unobtrusively to the side."
+  },
+  {
+    "chapter": 58,
+    "scenes": [
+      "A terracotta pot lies cracked with spilled soil, no distressed people.",
+      "A gardener gently uses the broken pot as a planter rather than discarding it.",
+      "Fresh green leaves grow through the opening, fortune and misfortune transforming into each other."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 58. TOP scene: A terracotta pot lies cracked with spilled soil, no distressed people. MIDDLE scene: A gardener gently uses the broken pot as a planter rather than discarding it. BOTTOM scene: Fresh green leaves grow through the opening, fortune and misfortune transforming into each other."
+  },
+  {
+    "chapter": 59,
+    "scenes": [
+      "A modest household carefully puts a portion of rice into a storage jar.",
+      "The jar rests beside deep roots of an old fruit tree and a humble cottage.",
+      "The family has enough through changing weather, reserve and steady roots sustaining life."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 59. TOP scene: A modest household carefully puts a portion of rice into a storage jar. MIDDLE scene: The jar rests beside deep roots of an old fruit tree and a humble cottage. BOTTOM scene: The family has enough through changing weather, reserve and steady roots sustaining life."
+  },
+  {
+    "chapter": 60,
+    "scenes": [
+      "A small clay pot with a fresh small fish rests on a low hearth beside herbs, no gore.",
+      "A cook holds back from repeatedly stirring, maintaining a gentle even fire.",
+      "The completed modest meal is served peacefully, light careful tending instead of over-intervention."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 60. TOP scene: A small clay pot with a fresh small fish rests on a low hearth beside herbs, no gore. MIDDLE scene: A cook holds back from repeatedly stirring, maintaining a gentle even fire. BOTTOM scene: The completed modest meal is served peacefully, light careful tending instead of over-intervention."
+  },
+  {
+    "chapter": 61,
+    "scenes": [
+      "Several small mountain streams descend toward a broad low river delta.",
+      "A large fishing boat waits low in calm water while smaller boats approach safely.",
+      "People from different villages meet equally on a low open bank, greatness through humility."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 61. TOP scene: Several small mountain streams descend toward a broad low river delta. MIDDLE scene: A large fishing boat waits low in calm water while smaller boats approach safely. BOTTOM scene: People from different villages meet equally on a low open bank, greatness through humility."
+  },
+  {
+    "chapter": 62,
+    "scenes": [
+      "A traveler with worn clothes pauses outside a warm cottage doorway.",
+      "The doorway opens and a mended clay cup is offered without judgment.",
+      "The traveler and host share a simple sheltered space, acceptance and possibility of renewal."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 62. TOP scene: A traveler with worn clothes pauses outside a warm cottage doorway. MIDDLE scene: The doorway opens and a mended clay cup is offered without judgment. BOTTOM scene: The traveler and host share a simple sheltered space, acceptance and possibility of renewal."
+  },
+  {
+    "chapter": 63,
+    "scenes": [
+      "A large unplanted field extends far beyond a tiny prepared seed bed.",
+      "A gardener starts by placing one small seedling into good soil.",
+      "The first neat rows grow gradually across the field, difficult work built through small attentive steps."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 63. TOP scene: A large unplanted field extends far beyond a tiny prepared seed bed. MIDDLE scene: A gardener starts by placing one small seedling into good soil. BOTTOM scene: The first neat rows grow gradually across the field, difficult work built through small attentive steps."
+  },
+  {
+    "chapter": 64,
+    "scenes": [
+      "A small sapling and one first paving stone lie before an immense valley.",
+      "A traveler places their first foot on the new path while others patiently lay stones.",
+      "The long path continues steadily into distant mountains, careful attention maintained even near completion."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 64. TOP scene: A small sapling and one first paving stone lie before an immense valley. MIDDLE scene: A traveler places their first foot on the new path while others patiently lay stones. BOTTOM scene: The long path continues steadily into distant mountains, careful attention maintained even near completion."
+  },
+  {
+    "chapter": 65,
+    "scenes": [
+      "An ordinary woven bamboo basket shows a clear simple honest pattern.",
+      "A complex pile of unnecessary locks is set aside beside a plain village gate.",
+      "Neighbors pass the open useful gate peacefully, clarity and simplicity without manipulative cleverness."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 65. TOP scene: An ordinary woven bamboo basket shows a clear simple honest pattern. MIDDLE scene: A complex pile of unnecessary locks is set aside beside a plain village gate. BOTTOM scene: Neighbors pass the open useful gate peacefully, clarity and simplicity without manipulative cleverness."
+  },
+  {
+    "chapter": 66,
+    "scenes": [
+      "Many small streams flow downhill through mountain valleys.",
+      "The wide calm river lies below and receives them all.",
+      "A person listens from a low simple stool among standing neighbors, leading without pushing to the front."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 66. TOP scene: Many small streams flow downhill through mountain valleys. MIDDLE scene: The wide calm river lies below and receives them all. BOTTOM scene: A person listens from a low simple stool among standing neighbors, leading without pushing to the front."
+  },
+  {
+    "chapter": 67,
+    "scenes": [
+      "A person gently protects and waters a tiny growing plant, compassion.",
+      "A modest rice bowl contains enough, the household carefully saves a little grain, frugality.",
+      "A low wooden stool is left back to allow a tired neighbor to sit first, humility; the three objects recur subtly."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 67. TOP scene: A person gently protects and waters a tiny growing plant, compassion. MIDDLE scene: A modest rice bowl contains enough, the household carefully saves a little grain, frugality. BOTTOM scene: A low wooden stool is left back to allow a tired neighbor to sit first, humility; the three objects recur subtly."
+  },
+  {
+    "chapter": 68,
+    "scenes": [
+      "Two strong bamboo stalks share a narrow path without colliding.",
+      "Both bend gently to make room as wind passes.",
+      "Two people cooperate calmly along the shared path with open relaxed hands, strength without anger or rivalry."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 68. TOP scene: Two strong bamboo stalks share a narrow path without colliding. MIDDLE scene: Both bend gently to make room as wind passes. BOTTOM scene: Two people cooperate calmly along the shared path with open relaxed hands, strength without anger or rivalry."
+  },
+  {
+    "chapter": 69,
+    "scenes": [
+      "A narrow bridge appears beyond a sheltered place to pause.",
+      "A traveler stops at the shelter and allows an approaching traveler adequate space.",
+      "They pass one another respectfully at a safe steady pace, caution and humility rather than aggression."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 69. TOP scene: A narrow bridge appears beyond a sheltered place to pause. MIDDLE scene: A traveler stops at the shelter and allows an approaching traveler adequate space. BOTTOM scene: They pass one another respectfully at a safe steady pace, caution and humility rather than aggression."
+  },
+  {
+    "chapter": 70,
+    "scenes": [
+      "A plain coarse brown cloth is folded on a rustic table.",
+      "A small opening in the cloth reveals a beautiful smooth jade-colored stone.",
+      "A modestly clothed person carries it quietly through a village without displaying it, hidden inward worth."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 70. TOP scene: A plain coarse brown cloth is folded on a rustic table. MIDDLE scene: A small opening in the cloth reveals a beautiful smooth jade-colored stone. BOTTOM scene: A modestly clothed person carries it quietly through a village without displaying it, hidden inward worth."
+  },
+  {
+    "chapter": 71,
+    "scenes": [
+      "A person looks from a half-open window into a valley obscured by mist.",
+      "They set down an unmarked scroll and wait thoughtfully instead of claiming certainty.",
+      "Mist clears gradually beyond the window, a humble recognition of not knowing opening understanding."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 71. TOP scene: A person looks from a half-open window into a valley obscured by mist. MIDDLE scene: They set down an unmarked scroll and wait thoughtfully instead of claiming certainty. BOTTOM scene: Mist clears gradually beyond the window, a humble recognition of not knowing opening understanding."
+  },
+  {
+    "chapter": 72,
+    "scenes": [
+      "A crowded cottage courtyard leaves little breathing space near a blocked gate.",
+      "A considerate caretaker opens the gate and gives people room to live and work.",
+      "A large shade tree shelters a spacious modest home, dignity and respect without oppression."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 72. TOP scene: A crowded cottage courtyard leaves little breathing space near a blocked gate. MIDDLE scene: A considerate caretaker opens the gate and gives people room to live and work. BOTTOM scene: A large shade tree shelters a spacious modest home, dignity and respect without oppression."
+  },
+  {
+    "chapter": 73,
+    "scenes": [
+      "A delicate spiderweb stretches between two bamboo leaves.",
+      "Morning dew reveals a wide open but interconnected natural network.",
+      "The wider valley rests in calm order without commands or struggle, no threatening figures."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 73. TOP scene: A delicate spiderweb stretches between two bamboo leaves. MIDDLE scene: Morning dew reveals a wide open but interconnected natural network. BOTTOM scene: The wider valley rests in calm order without commands or struggle, no threatening figures."
+  },
+  {
+    "chapter": 74,
+    "scenes": [
+      "A heavy woodworking mallet lies beside an unfinished wooden bowl.",
+      "An inexperienced person wisely lays the mallet down rather than taking over skilled work.",
+      "A practiced artisan tends the bowl carefully while others respect the space, restraint without punishment or injury."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 74. TOP scene: A heavy woodworking mallet lies beside an unfinished wooden bowl. MIDDLE scene: An inexperienced person wisely lays the mallet down rather than taking over skilled work. BOTTOM scene: A practiced artisan tends the bowl carefully while others respect the space, restraint without punishment or injury."
+  },
+  {
+    "chapter": 75,
+    "scenes": [
+      "A farm worker carries an overly heavy basket of grain near a field, no suffering or violence.",
+      "A village official removes an unnecessary extra burden and clears a blocked water channel.",
+      "The worker carries a light basket as healthy full grain grows, easing burdens on ordinary people."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 75. TOP scene: A farm worker carries an overly heavy basket of grain near a field, no suffering or violence. MIDDLE scene: A village official removes an unnecessary extra burden and clears a blocked water channel. BOTTOM scene: The worker carries a light basket as healthy full grain grows, easing burdens on ordinary people."
+  },
+  {
+    "chapter": 76,
+    "scenes": [
+      "A living soft green reed bends beside a dry fallen rigid stalk.",
+      "Wind passes; the living reed flexes and the dead brittle piece breaks harmlessly.",
+      "The supple reed stands green beside moving water, tenderness accompanying life."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 76. TOP scene: A living soft green reed bends beside a dry fallen rigid stalk. MIDDLE scene: Wind passes; the living reed flexes and the dead brittle piece breaks harmlessly. BOTTOM scene: The supple reed stands green beside moving water, tenderness accompanying life."
+  },
+  {
+    "chapter": 77,
+    "scenes": [
+      "A high wet terrace and a lower dry patch show an imbalance.",
+      "A farmer opens a simple channel from the surplus water down to the dry soil.",
+      "Both terraces grow green and balanced, giving where it is lacking without claiming credit."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 77. TOP scene: A high wet terrace and a lower dry patch show an imbalance. MIDDLE scene: A farmer opens a simple channel from the surplus water down to the dry soil. BOTTOM scene: Both terraces grow green and balanced, giving where it is lacking without claiming credit."
+  },
+  {
+    "chapter": 78,
+    "scenes": [
+      "Clear gentle water meets a large hard rock in a stream.",
+      "The water flows around and over it steadily across a timeless peaceful composition.",
+      "The rock is smoothly polished and a nearby lotus thrives, enduring softness transforming hardness."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 78. TOP scene: Clear gentle water meets a large hard rock in a stream. MIDDLE scene: The water flows around and over it steadily across a timeless peaceful composition. BOTTOM scene: The rock is smoothly polished and a nearby lotus thrives, enduring softness transforming hardness."
+  },
+  {
+    "chapter": 79,
+    "scenes": [
+      "An old footbridge has a visible repaired joint and a small gap nearby.",
+      "Two neighbors carefully repair the wood together and lay down an unmarked split wooden tally, releasing a demand.",
+      "New plants grow beside the joined bridge as the neighbors cross peacefully, healing beyond outward agreement."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 79. TOP scene: An old footbridge has a visible repaired joint and a small gap nearby. MIDDLE scene: Two neighbors carefully repair the wood together and lay down an unmarked split wooden tally, releasing a demand. BOTTOM scene: New plants grow beside the joined bridge as the neighbors cross peacefully, healing beyond outward agreement."
+  },
+  {
+    "chapter": 80,
+    "scenes": [
+      "A small Vietnamese village has modest homes, gardens and a gentle canal.",
+      "People enjoy familiar food and ordinary clothing while simple tools rest nearby.",
+      "Evening settles on contented neighbors in their own peaceful homes, a philosophical image of enough."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 80. TOP scene: A small Vietnamese village has modest homes, gardens and a gentle canal. MIDDLE scene: People enjoy familiar food and ordinary clothing while simple tools rest nearby. BOTTOM scene: Evening settles on contented neighbors in their own peaceful homes, a philosophical image of enough."
+  },
+  {
+    "chapter": 81,
+    "scenes": [
+      "A plain earthen cup is filled with clear water, no ornament.",
+      "A person pours some water to a little plant and shares the rest with a neighbor.",
+      "Both people and the plant flourish in a simple courtyard, honest generosity without contention."
+    ],
+    "prompt": "Use case: illustration-story. Create ONE original tall educational editorial painting for a specific chapter of Laozi's Dao De Jing in Vietnamese app Lịch Âm Dương. Reference image is only the approved STYLE and THREE-PANEL ARRANGEMENT: warm cream paper grain, jade and emerald greenery, apricot sunlight, refined hand-painted detail, calm human warmth. Make THREE clearly separated equal HORIZONTAL scenes stacked VERTICALLY, narrow ivory gutters, portrait aspect 2:3 (1024x1536). Each scene must depict its concrete idea prominently and accurately, not just repeat a mountain landscape. Use Vietnamese rural surroundings and modest natural human figures where specified, with believable hands and bodies. Wide scene composition but objects and actions easy to understand on a phone. No photorealism, no glowing magic. No text whatsoever, no Chinese, no letters, no writing, no numbers, no watermarks, no UI. No text on books, scrolls, signboards or objects. The chapter number is metadata and must NOT appear in the image. Chapter 81. TOP scene: A plain earthen cup is filled with clear water, no ornament. MIDDLE scene: A person pours some water to a little plant and shares the rest with a neighbor. BOTTOM scene: Both people and the plant flourish in a simple courtyard, honest generosity without contention."
+  }
+]

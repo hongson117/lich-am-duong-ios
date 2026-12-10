@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { solarToLunar, lunarToSolar, lunarMonthLength, parseDate, todayVietnam, dayNumber, fromDay, monthGrid, dateKey, canChiYear } from '../src/lib/calendar';
 import { nextOccurrence, validateMemorial, encodeBackup, decodeBackup, Memorial } from '../src/lib/memorials';
 import { almanac } from '../src/lib/almanac';
-import { quotes, dailyQuote } from '../src/data/quotes';
+import { quotes, dailyQuote, dailyContemplation, dailyContemplationForBook } from '../src/data/quotes';
 import months from '../src/data/lunar-months.json';
 const date = (d: number, m: number, y: number) => ({ day: d, month: m, year: y });
 const record: Memorial = { id: 'fixture', name: 'Ông nội', relation: 'Gia đình', day: 1, month: 1, leapPolicy: 'regular', shortMonthPolicy: 'last-day', note: '', createdAt: '2026-01-01T00:00:00Z' };
@@ -64,8 +64,8 @@ test('Six auspicious hours each day; almanac and quotes change deterministically
   for (let i = 1; i <= 31; i++) assert.equal(almanac(date(i, 1, 2026)).hours.length, 6);
   assert.equal(almanac(date(28, 10, 2026)).term, 'Sương giáng');
   assert.equal(quotes.length, 81);
-  assert.ok(quotes.every(q => q.chapter >= 1 && q.chapter <= 81 && q.author.includes('Đạo Đức Kinh') && q.original && q.meaning && q.practice));
-  assert.notEqual(dailyQuote(date(27, 10, 2026)).original, dailyQuote(date(28, 10, 2026)).original);
+  assert.ok(quotes.every(q => q.chapter >= 1 && q.chapter <= 81 && q.author.includes('Đạo Đức Kinh') && q.phonetic && q.poem && q.translation));
+  assert.notEqual(dailyQuote(date(27, 10, 2026)).phonetic, dailyQuote(date(28, 10, 2026)).phonetic);
   assert.deepEqual(dailyQuote(date(28, 10, 2026)), dailyQuote(date(28, 10, 2026)));
 });
 
@@ -75,4 +75,19 @@ test('Daily sequence visits all 81 chapters and repeats after 81 days', () => {
   assert.equal(new Set(sequence).size, 81);
   assert.deepEqual([...sequence].sort((a, b) => a - b), Array.from({ length: 81 }, (_, i) => i + 1));
   assert.equal(dailyQuote(fromDay(start)).chapter, dailyQuote(fromDay(start + 81)).chapter);
+  const hourly = Array.from({ length: 24 }, (_, h) => dailyQuote(date(29, 10, 2026), h).chapter);
+  assert.equal(new Set(hourly).size, 24);
+  assert.equal(dailyQuote(date(29, 10, 2026), 23).chapter % 81 + 1, dailyQuote(date(30, 10, 2026), 0).chapter);
+});
+
+test('Home contemplation alternates 1-1 between Đạo Đức Kinh and Nam Hoa Kinh in both mode', () => {
+  const d = date(9, 12, 2026);
+  const seq = Array.from({ length: 12 }, (_, h) => dailyContemplation(d, h, 'both'));
+  for (let i = 1; i < seq.length; i++) {
+    assert.notEqual(seq[i].book, seq[i - 1].book, `Adjacent hours ${i - 1} and ${i} must alternate book`);
+  }
+  assert.equal(seq.filter(x => x.book === 'tao').length, 6);
+  assert.equal(seq.filter(x => x.book === 'zhuangzi').length, 6);
+  assert.equal(dailyContemplationForBook(d, 10, 'tao').book, 'tao');
+  assert.equal(dailyContemplationForBook(d, 10, 'zhuangzi').book, 'zhuangzi');
 });

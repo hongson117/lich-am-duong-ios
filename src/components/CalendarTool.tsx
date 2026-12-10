@@ -3,6 +3,16 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { CivilDate, formatDate, parseDate, solarToLunar, lunarToSolar, LunarDate } from '../lib/calendar';
 import { Button, Field, Choice, Sheet, Card, s } from './UI';
+function formatDateInput(next: string, prev: string) {
+  if (/[/-]/.test(next)) return next.replace(/[^\d/-]/g, '').slice(0, 10);
+  const digits = next.replace(/\D/g, '').slice(0, 8);
+  const prevDigits = prev.replace(/\D/g, '');
+  const deleting = next.length < prev.length && digits.length === prevDigits.length;
+  const eff = deleting ? digits.slice(0, -1) : digits;
+  if (eff.length <= 2) return eff;
+  if (eff.length <= 4) return `${eff.slice(0, 2)}/${eff.slice(2)}`;
+  return `${eff.slice(0, 2)}/${eff.slice(2, 4)}/${eff.slice(4)}`;
+}
 export function CalendarTool({ kind, date, onClose, onSelect }: { kind: 'jump' | 'convert'; date: CivilDate; onClose: () => void; onSelect: (d: CivilDate) => void }) {
   const [solar, setSolar] = useState(true), [value, setValue] = useState(formatDate(date)), [leap, setLeap] = useState(false);
   const [result, setResult] = useState<{ date: CivilDate; lunar: LunarDate } | null>(null), [error, setError] = useState('');
@@ -16,7 +26,7 @@ export function CalendarTool({ kind, date, onClose, onSelect }: { kind: 'jump' |
   };
   return <Sheet visible title={kind === 'jump' ? 'Đến một ngày' : 'Đổi ngày âm dương'} onClose={onClose}>
     {kind === 'convert' && <><Choice title="Dương lịch → Âm lịch" selected={solar} onPress={() => { setSolar(true); setResult(null); setValue(formatDate(date)); setError(''); }} /><Choice title="Âm lịch → Dương lịch" selected={!solar} onPress={() => { setSolar(false); setResult(null); setValue(formatDate(solarToLunar(date))); setError(''); }} /></>}
-    <Field label={solar ? 'Ngày dương (DD/MM/YYYY)' : 'Ngày âm (DD/MM/YYYY)'} value={value} onChangeText={v => { setValue(v); setResult(null); }} placeholder="17/02/2026" maxLength={10} />
+    <Field label={solar ? 'Ngày dương (DD/MM/YYYY)' : 'Ngày âm (DD/MM/YYYY)'} value={value} numeric onChangeText={v => { setValue(prev => formatDateInput(v, prev)); setResult(null); }} placeholder="17/02/2026" maxLength={10} />
     {!solar && <View style={{ gap: 8 }}><Choice title="Tháng thường" selected={!leap} onPress={() => { setLeap(false); setResult(null); }} /><Choice title="Tháng nhuận" selected={leap} onPress={() => { setLeap(true); setResult(null); }} /></View>}
     {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
     <Button icon={kind === 'jump' ? 'calendar-outline' : 'swap-horizontal'} onPress={convert}>{kind === 'jump' ? 'Xem ngày' : 'Chuyển đổi'}</Button>

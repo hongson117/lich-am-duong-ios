@@ -1,16 +1,31 @@
-import { addDays, todayVietnam, dayNumber, solarToLunar, isValidDate } from '../lib/calendar';
+import { todayVietnam, solarToLunar, isValidDate, vietnamHour } from '../lib/calendar';
 import { dailyQuote } from '../data/quotes';
 export async function refreshWidgets() {
   const { default: DayWidget } = await import('../widgets/LunarDayWidget');
-  const today = todayVietnam();
+  const nowMs = Date.now();
+  const baseHourMs = Math.floor(nowMs / 3600000) * 3600000;
   const entries = [];
-  for (let i = 0; i < 60; i++) {
-    const d = addDays(today, i); if (!isValidDate(d)) break;
-    const lunar = solarToLunar(d), quote = dailyQuote(d);
-    entries.push({ date: i === 0 ? new Date() : new Date(dayNumber(d) * 86400000 - 7 * 3600000), props: { solar: `Tháng ${d.month} · ${d.year}`, day: String(d.day), lunar: `${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}`, quote: quote.text, chapter: quote.chapter, stale: false } });
+  // Keep only 2 entries (current hour + next hour boundary) so WidgetKit never exceeds the 30MB Jetsam limit when archiving background images
+  for (let i = 0; i < 2; i++) {
+    const entryMs = baseHourMs + i * 3600000;
+    const entryDate = new Date(entryMs);
+    const d = todayVietnam(entryDate);
+    if (!isValidDate(d)) break;
+    const h = vietnamHour(entryDate);
+    const lunar = solarToLunar(d), quote = dailyQuote(d, h);
+    entries.push({
+      date: i === 0 ? new Date(nowMs) : entryDate,
+      props: {
+        solar: `Tháng ${d.month} · ${d.year}`,
+        day: String(d.day),
+        lunar: `${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}`,
+        quote: quote.poem,
+        poem: quote.poem,
+        chapter: quote.chapter,
+        stale: false,
+      },
+    });
   }
-  const staleDate = addDays(today, entries.length);
-  entries.push({ date: new Date(dayNumber(staleDate) * 86400000 - 7 * 3600000), props: { solar: '', day: '', lunar: '', quote: '', chapter: 0, stale: true } });
   DayWidget.updateTimeline(entries);
   return true;
 }

@@ -15,6 +15,7 @@ export function fromDay(n: number): CivilDate {
   return { day: date.getUTCDate(), month: date.getUTCMonth() + 1, year: date.getUTCFullYear() };
 }
 export const todayVietnam = (now = new Date()) => fromDay(Math.floor((now.getTime() + 7 * 3600000) / DAY));
+export const vietnamHour = (now = new Date()) => mod(Math.floor((now.getTime() + 7 * 3600000) / 3600000), 24);
 export const addDays = (d: CivilDate, n: number) => fromDay(dayNumber(d) + n);
 export const dateKey = (d: CivilDate) => `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
 export const formatDate = (d: CivilDate) => `${String(d.day).padStart(2, '0')}/${String(d.month).padStart(2, '0')}/${d.year}`;

@@ -62,12 +62,26 @@ jobs:
           npm test
           npm run lint
           node scripts/check-artwork.mjs
+      - name: Download ONNX voices and EPUB books
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/tts build/books
+          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "*.onnx" --dir build/tts --clobber
+          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "*.epub" --dir build/books --clobber
+          ls -lh build/tts build/books
+          test -s build/tts/nam-minh-daogia-v1-fp16.onnx
+          test -s build/tts/thuc-doan-sach-hien-dai-fp16.onnx
+          test -s build/books/Dao-Duc-Kinh-81-Chuong.epub
+          test -s build/books/Nam-Hoa-Kinh-22-Thien.epub
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --no-install
       - name: Install CocoaPods
         working-directory: ios
         run: pod install
-      - name: Archive for real iPhones without signing
+      - name: Archive for real iPhones with ad-hoc signing
         shell: bash
         run: |
           set -euo pipefail
@@ -81,14 +95,15 @@ jobs:
             -archivePath "$PWD/build/LichAmDuong.xcarchive" \
             -derivedDataPath "$PWD/build/DerivedData" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM="" archive 2>&1 | tee build/xcodebuild.log
-      - name: Package and validate unsigned IPA
+            AD_HOC_CODE_SIGNING_ALLOWED=YES DEVELOPMENT_TEAM="" archive 2>&1 | tee build/xcodebuild.log
+      - name: Package and validate sideload-ready IPA
         run: python3 scripts/package-unsigned-ipa.py
       - name: Upload IPA artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Lich-Am-Duong-unsigned-IPA
           path: |
+            build/Lich-Am-Duong-Sideload.ipa
             build/Lich-Am-Duong-unsigned.ipa
             build/SHA256SUMS.txt
             build/IPA-INFO.json
@@ -104,9 +119,9 @@ jobs:
           set -euo pipefail
           TAG="unsigned-${{ github.run_number }}"
           gh release create "$TAG" \
-            build/Lich-Am-Duong-unsigned.ipa build/SHA256SUMS.txt build/IPA-INFO.json \
+            build/Lich-Am-Duong-Sideload.ipa build/Lich-Am-Duong-unsigned.ipa build/SHA256SUMS.txt build/IPA-INFO.json \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
-            --prerelease --title "Lịch Âm Dương — unsigned IPA #${{ github.run_number }}" \
+            --prerelease --title "Lịch Âm Dương — Sideload & Unsigned IPA #${{ github.run_number }}" \
             --notes-file docs/UNSIGNED-IPA.md
       - name: Upload build logs if unsuccessful
         if: failure()

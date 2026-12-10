@@ -43,16 +43,30 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+android/
 
 # Build outputs, originals and credentials
 build/
+google-play/
 art-originals/
+Khóa/
+storepass.txt
+KEYSTORE-INFO.txt
+docs/*.epub
+docs/tts-audition/
 credentials.json
 .env
 .env.*
 *.ipa
+*.apk
+*.aab
+*.keystore
 
 # Local assistant settings
 .claude/
 .codex/
 .agents/
+
+# User-provided modern translation: local review only until licensed.
+src/data/tao-translations.local.json
+docs/screenshots/tao-chapter*.png
