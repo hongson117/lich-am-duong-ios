@@ -87,11 +87,11 @@ zz_manifest = json.loads((root / 'docs/ZHUANGZI-ARTWORK-MANIFEST.json').read_tex
 expected_zz = {x['detailSHA256'] for x in zz_manifest['images']} | {x['imageSHA256'] for x in zz_manifest['images']} | {x['thumbnailSHA256'] for x in zz_manifest['images']}
 if not expected_zz.issubset(bundled_hashes):
     raise SystemExit('Some Nam Hoa Kinh WebP illustrations are missing from the compiled app')
-expected_onnx = {'nam-minh-daogia-v1-fp16.onnx', 'thuc-doan-sach-hien-dai-fp16.onnx'}
+expected_onnx = {'tiny-voca-bi-v1-fp16.onnx'}
 found_onnx = [p.name for p in app.rglob('*.onnx')]
 if not expected_onnx.issubset(set(found_onnx)):
     raise SystemExit(f'Missing ONNX voice models in compiled app: {found_onnx}')
-expected_books = {'Dao-Duc-Kinh-81-Chuong.epub', 'Nam-Hoa-Kinh-22-Thien.epub'}
+expected_books = {'Dao-Duc-Kinh-81-Chuong.epub', 'Nam-Hoa-Kinh-33-Thien.epub'}
 found_books = [p.name for p in app.rglob('*.epub')]
 if not expected_books.issubset(set(found_books)):
     raise SystemExit(f'Missing bundled EPUB books in compiled app: {found_books}')

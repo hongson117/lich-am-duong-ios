@@ -31,6 +31,17 @@ export const zhuangziArtworkList: ZhuangziArtEntry[] = [
   { chapter: 20, title: "Sơn Mộc", image: require("../../assets/zhuangzi/zz-20.webp"), thumbnail: require("../../assets/zhuangzi/zz-20.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-20.webp") },
   { chapter: 21, title: "Điền Tử Phương", image: require("../../assets/zhuangzi/zz-21.webp"), thumbnail: require("../../assets/zhuangzi/zz-21.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-21.webp") },
   { chapter: 22, title: "Tri Bắc Du", image: require("../../assets/zhuangzi/zz-22.webp"), thumbnail: require("../../assets/zhuangzi/zz-22.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-22.webp") },
+  { chapter: 23, title: "Canh Tang Sở", image: require("../../assets/zhuangzi/zz-23.webp"), thumbnail: require("../../assets/zhuangzi/zz-23.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-23.webp") },
+  { chapter: 24, title: "Từ Vô Quỷ", image: require("../../assets/zhuangzi/zz-24.webp"), thumbnail: require("../../assets/zhuangzi/zz-24.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-24.webp") },
+  { chapter: 25, title: "Tắc Dương", image: require("../../assets/zhuangzi/zz-25.webp"), thumbnail: require("../../assets/zhuangzi/zz-25.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-25.webp") },
+  { chapter: 26, title: "Ngoại Vật", image: require("../../assets/zhuangzi/zz-26.webp"), thumbnail: require("../../assets/zhuangzi/zz-26.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-26.webp") },
+  { chapter: 27, title: "Ngụ Ngôn", image: require("../../assets/zhuangzi/zz-27.webp"), thumbnail: require("../../assets/zhuangzi/zz-27.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-27.webp") },
+  { chapter: 28, title: "Nhượng Vương", image: require("../../assets/zhuangzi/zz-28.webp"), thumbnail: require("../../assets/zhuangzi/zz-28.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-28.webp") },
+  { chapter: 29, title: "Đạo Chích", image: require("../../assets/zhuangzi/zz-29.webp"), thumbnail: require("../../assets/zhuangzi/zz-29.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-29.webp") },
+  { chapter: 30, title: "Thuyết Kiếm", image: require("../../assets/zhuangzi/zz-30.webp"), thumbnail: require("../../assets/zhuangzi/zz-30.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-30.webp") },
+  { chapter: 31, title: "Ngư Phủ", image: require("../../assets/zhuangzi/zz-31.webp"), thumbnail: require("../../assets/zhuangzi/zz-31.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-31.webp") },
+  { chapter: 32, title: "Liệt Ngự Khấu", image: require("../../assets/zhuangzi/zz-32.webp"), thumbnail: require("../../assets/zhuangzi/zz-32.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-32.webp") },
+  { chapter: 33, title: "Thiên Hạ", image: require("../../assets/zhuangzi/zz-33.webp"), thumbnail: require("../../assets/zhuangzi/zz-33.thumb.webp"), detail: require("../../assets/zhuangzi-details/zz-33.webp") },
 ];
 
 export function zhuangziArtwork(chapter: number): ZhuangziArtEntry {

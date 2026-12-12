@@ -458,6 +458,7 @@ async function buildTaoEpub() {
     '<item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>',
     '<item id="part1" href="part1.xhtml" media-type="application/xhtml+xml"/>',
     '<item id="part2" href="part2.xhtml" media-type="application/xhtml+xml"/>',
+    '<item id="part3" href="part3.xhtml" media-type="application/xhtml+xml"/>',
   ];
 
   for (let i = 1; i <= chapters.length; i++) {
@@ -706,7 +707,7 @@ async function buildZhuangziEpub() {
     bgImagePath: path.join(ROOT, 'assets/zhuangzi-details/zz-01.webp'),
     topKicker: 'ĐẠO GIA KINH ĐIỂN',
     title: 'NAM HOA KINH',
-    subtitle: '7 Nội Thiên & 15 Ngoại Thiên · Bản Quách Tượng',
+    subtitle: 'Trọn Bộ 33 Thiên · Nội · Ngoại · Tạp · Bản Quách Tượng',
     author: 'Trang Tử',
     editionLine: 'LỤC BÁT · GIẢNG GIẢI · ĐIỂN TÍCH · NGUYÊN VĂN',
   });
@@ -727,6 +728,7 @@ async function buildZhuangziEpub() {
     '<item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>',
     '<item id="part1" href="part1.xhtml" media-type="application/xhtml+xml"/>',
     '<item id="part2" href="part2.xhtml" media-type="application/xhtml+xml"/>',
+    '<item id="part3" href="part3.xhtml" media-type="application/xhtml+xml"/>',
   ];
 
   for (let i = 1; i <= chapters.length; i++) {
@@ -744,25 +746,34 @@ async function buildZhuangziEpub() {
   const spine = ['<itemref idref="cover"/>', '<itemref idref="title"/>', '<itemref idref="nav"/>'];
   const innerLinks = [];
   const outerLinks = [];
+  const miscLinks = [];
   const innerNcx = [];
   const outerNcx = [];
+  const miscNcx = [];
   let playOrder = 4;
+  let part1PlayOrder = 4;
+  let part2PlayOrder = 12;
+  let part3PlayOrder = 28;
   let totalSections = 0;
+  let totalAllusions = 0;
 
   for (const c of chapters) {
     const num = String(c.chapter).padStart(2, '0');
-    const isInner = c.section === 'noi-thien';
     if (c.chapter === 1) {
       spine.push('<itemref idref="part1"/>');
-      playOrder++;
+      part1PlayOrder = playOrder++;
     } else if (c.chapter === 8) {
       spine.push('<itemref idref="part2"/>');
-      playOrder++;
+      part2PlayOrder = playOrder++;
+    } else if (c.chapter === 23) {
+      spine.push('<itemref idref="part3"/>');
+      part3PlayOrder = playOrder++;
     }
 
     const ft = fullMap.get(c.chapter);
     const sections = ft?.sections ?? [];
     totalSections += sections.length;
+    totalAllusions += (c.allusions ?? []).length;
 
     const poemHtml = String(c.poem || '')
       .split('\n')
@@ -825,12 +836,15 @@ async function buildZhuangziEpub() {
     const label = `Thiên ${c.chapter}. ${c.title}`;
     const navLi = `<li><a href="${chapRel}">${esc(label)}</a></li>`;
     const ncxPoint = `<navPoint id="np-ch${num}" playOrder="${playOrder++}"><navLabel><text>${esc(label)}</text></navLabel><content src="${chapRel}"/></navPoint>`;
-    if (isInner) {
+    if (c.section === 'noi-thien') {
       innerLinks.push(navLi);
       innerNcx.push(ncxPoint);
-    } else {
+    } else if (c.section === 'ngoai-thien') {
       outerLinks.push(navLi);
       outerNcx.push(ncxPoint);
+    } else {
+      miscLinks.push(navLi);
+      miscNcx.push(ncxPoint);
     }
   }
 
@@ -853,11 +867,11 @@ async function buildZhuangziEpub() {
         `<section class="titlepage" epub:type="titlepage">
   <p class="author">Trang Tử (Trang Chu)</p>
   <h1>Nam Hoa Kinh</h1>
-  <p class="edition">Bản dịch Việt ngữ trọn 7 Nội thiên &amp; 15 Ngoại thiên</p>
+  <p class="edition">Bản dịch Việt ngữ trọn bộ 33 thiên (Nội · Ngoại · Tạp thiên)</p>
   <hr class="ornament" />
   <div class="editorial-note">
     <p><em>Nam Hoa Kinh</em> (tức <em>Trang Tử</em>) là kiệt tác triết học và văn chương Đạo gia, dùng ngụ ngôn kỳ vĩ để khai mở cảnh giới tiêu dao tự tại, tề đồng vạn vật và thuận theo tự nhiên.</p>
-    <p>Ấn bản gồm trọn vẹn 7 Nội thiên (Thiên 1–7) và 15 Ngoại thiên (Thiên 8–22) đối chiếu theo bản Quách Tượng, với ${totalSections} tiết nguyên văn dịch mới, thơ lục bát đề từ, Hán Việt trích yếu, giảng giải tư tưởng, điển tích chọn lọc và 22 tranh thủy mặc. (Chưa gồm 11 Tạp thiên.)</p>
+    <p>Ấn bản hoàn chỉnh gồm trọn vẹn 7 Nội thiên (Thiên 1–7), 15 Ngoại thiên (Thiên 8–22) và 11 Tạp thiên (Thiên 23–33) đối chiếu theo bản Quách Tượng, với ${totalSections} tiết nguyên văn dịch mới, thơ lục bát đề từ, Hán Việt trích yếu, giảng giải tư tưởng, ${totalAllusions} điển tích chọn lọc và ${chapters.length} tranh thủy mặc.</p>
   </div>
 </section>`
       ),
@@ -896,6 +910,21 @@ async function buildZhuangziEpub() {
   });
 
   entries.push({
+    name: 'OEBPS/part3.xhtml',
+    data: Buffer.from(
+      xhtmlDoc(
+        'Tạp Thiên · Thiên 23 – 33',
+        buildPartXhtml(
+          'Phần III · Thiên 23 – 33',
+          'Tạp Thiên',
+          'Mười một thiên cuối tổng kết ngụ ngôn Trang học, chuyện ẩn sĩ giữ tiết, thuật biện luận và thiên hạ đại đồng.'
+        )
+      ),
+      'utf8'
+    ),
+  });
+
+  entries.push({
     name: 'OEBPS/nav.xhtml',
     data: Buffer.from(
       xhtmlDoc(
@@ -916,6 +945,12 @@ async function buildZhuangziEpub() {
         ${outerLinks.join('\n        ')}
       </ol>
     </li>
+    <li>
+      <a href="part3.xhtml">Tạp Thiên (Thiên 23–33)</a>
+      <ol>
+        ${miscLinks.join('\n        ')}
+      </ol>
+    </li>
   </ol>
 </nav>
 <nav epub:type="landmarks" id="landmarks" hidden="hidden">
@@ -932,19 +967,24 @@ async function buildZhuangziEpub() {
     ),
   });
 
-  const bookUuid = '9c4e12a0-22b8-4e21-81a0-000000000022';
+  const bookUuid = '9c4e12a0-33b8-4e21-81a0-000000000033';
   const navPointsXml = `<navPoint id="np-cover" playOrder="1"><navLabel><text>Trang bìa</text></navLabel><content src="cover.xhtml"/></navPoint>
     <navPoint id="np-title" playOrder="2"><navLabel><text>Trang tên sách &amp; Lời nói đầu</text></navLabel><content src="title.xhtml"/></navPoint>
     <navPoint id="np-nav" playOrder="3"><navLabel><text>Mục lục</text></navLabel><content src="nav.xhtml"/></navPoint>
-    <navPoint id="np-part1" playOrder="4">
+    <navPoint id="np-part1" playOrder="${part1PlayOrder}">
       <navLabel><text>Nội Thiên (Thiên 1–7)</text></navLabel>
       <content src="part1.xhtml"/>
       ${innerNcx.join('\n      ')}
     </navPoint>
-    <navPoint id="np-part2" playOrder="${4 + 7 + 1}">
+    <navPoint id="np-part2" playOrder="${part2PlayOrder}">
       <navLabel><text>Ngoại Thiên (Thiên 8–22)</text></navLabel>
       <content src="part2.xhtml"/>
       ${outerNcx.join('\n      ')}
+    </navPoint>
+    <navPoint id="np-part3" playOrder="${part3PlayOrder}">
+      <navLabel><text>Tạp Thiên (Thiên 23–33)</text></navLabel>
+      <content src="part3.xhtml"/>
+      ${miscNcx.join('\n      ')}
     </navPoint>`;
 
   entries.push({
@@ -964,7 +1004,7 @@ async function buildZhuangziEpub() {
         creator: 'Trang Tử (Trang Chu)',
         subjects: ['Triết học phương Đông', 'Đạo gia', 'Kinh điển cổ đại'],
         description:
-          'Trọn bộ 7 Nội thiên và 15 Ngoại thiên Nam Hoa Kinh theo bản Quách Tượng, kèm 22 tranh thủy mặc, thơ lục bát đề từ, Hán Việt trích yếu, dịch nghĩa – giảng giải, điển tích và 99 tiết nguyên văn.',
+          `Trọn bộ 33 thiên Nam Hoa Kinh (7 Nội thiên, 15 Ngoại thiên và 11 Tạp thiên) theo bản Quách Tượng, kèm ${chapters.length} tranh thủy mặc, thơ lục bát đề từ, Hán Việt trích yếu, dịch nghĩa – giảng giải, ${totalAllusions} điển tích và ${totalSections} tiết nguyên văn.`,
         manifest,
         spine,
       }),
@@ -972,13 +1012,18 @@ async function buildZhuangziEpub() {
     ),
   });
 
-  const outFile = path.join(OUT_DIR, 'Nam-Hoa-Kinh-22-Thien.epub');
+  const outFile = path.join(OUT_DIR, 'Nam-Hoa-Kinh-33-Thien.epub');
+  const staleOutFile = path.join(OUT_DIR, 'Nam-Hoa-Kinh-22-Thien.epub');
+  if (fs.existsSync(staleOutFile)) fs.unlinkSync(staleOutFile);
   writeZip(outFile, entries);
   fs.mkdirSync(DOCS_DIR, { recursive: true });
-  fs.copyFileSync(outFile, path.join(DOCS_DIR, 'Nam-Hoa-Kinh-22-Thien.epub'));
-  fs.copyFileSync(outFile, path.join(DOCS_DIR, 'Nam-Hoa-Kinh-Tron-Bo-22-Thien.epub'));
+  fs.copyFileSync(outFile, path.join(DOCS_DIR, 'Nam-Hoa-Kinh-33-Thien.epub'));
   if (fs.existsSync(APK_DIR)) {
-    fs.copyFileSync(outFile, path.join(APK_DIR, 'Nam-Hoa-Kinh-22-Thien.epub'));
+    fs.copyFileSync(outFile, path.join(APK_DIR, 'Nam-Hoa-Kinh-33-Thien.epub'));
+  }
+  const oneDriveBooksDir = 'C:\\Users\\ASUS\\OneDrive\\Sach';
+  if (fs.existsSync(oneDriveBooksDir)) {
+    fs.copyFileSync(outFile, path.join(oneDriveBooksDir, 'Nam-Hoa-Kinh-33-Thien.epub'));
   }
   return { file: outFile, bytes: fs.statSync(outFile).size, chapters: chapters.length, sections: totalSections };
 }

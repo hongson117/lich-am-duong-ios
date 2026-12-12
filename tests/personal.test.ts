@@ -42,18 +42,19 @@ test('v3 backup preserves Nam Hoa Kinh favorites/notes/dailyBookMode and daoistD
   const v3Personal = {
     favorites: [1, 8],
     notes: { '1': 'Đạo khả đạo' },
-    zhuangziFavorites: [1, 3, 17],
-    zhuangziNotes: { '3': 'Bào Đinh giải ngưu giữ dao sắc.' },
+    zhuangziFavorites: [1, 3, 17, 33],
+    zhuangziNotes: { '3': 'Bào Đinh giải ngưu giữ dao sắc.', '33': 'Thiên hạ cùng về một nguồn.' },
     dailyBookMode: 'zhuangzi' as const,
-    readingProgress: { tao: 17, zhuangzi: 4 },
+    readingProgress: { tao: 17, zhuangzi: 28 },
     reminders: { memorials: false, lunarDays: false, daoistDays: true, when: 'morning' as const },
   };
   assert.equal(validatePersonal(v3Personal), true);
-  assert.equal(validatePersonal({ ...v3Personal, zhuangziFavorites: [23] }), false);
+  assert.equal(validatePersonal({ ...v3Personal, zhuangziFavorites: [34] }), false);
   assert.equal(validatePersonal({ ...v3Personal, zhuangziNotes: { '0': 'bad' } }), false);
   assert.equal(validatePersonal({ ...v3Personal, dailyBookMode: 'other' as unknown as 'both' }), false);
   assert.equal(validatePersonal({ ...v3Personal, readingProgress: { tao: 82 } }), false);
   assert.equal(validatePersonal({ ...v3Personal, readingProgress: { zhuangzi: 0 } }), false);
+  assert.equal(validatePersonal({ ...v3Personal, readingProgress: { zhuangzi: 34 } }), false);
 
   const decoded = decodeFullBackup(encodeFullBackup([m], v3Personal));
   assert.deepEqual(decoded, { memorials: [m], personal: v3Personal });

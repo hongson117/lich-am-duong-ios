@@ -19,14 +19,16 @@ const EXPECTED_TOPICS = new Set([
   'Vô dụng hữu dụng',
 ]);
 
-test('Nam Hoa Kinh covers 22 chapters (7 Nội thiên + 15 Ngoại thiên) with 8-line lục bát and clean metadata', () => {
-  assert.equal(zhuangziChapters.length, 22);
-  assert.equal(zhuangziFullText.length, 22);
+test('Nam Hoa Kinh covers 33 chapters (7 Nội thiên + 15 Ngoại thiên + 11 Tạp thiên) with 8-line lục bát and clean metadata', () => {
+  assert.equal(zhuangziChapters.length, 33);
+  assert.equal(zhuangziFullText.length, 33);
 
   const inner = zhuangziChapters.filter(c => c.section === 'noi-thien');
   const outer = zhuangziChapters.filter(c => c.section === 'ngoai-thien');
+  const misc = zhuangziChapters.filter(c => c.section === 'tap-thien');
   assert.equal(inner.length, 7);
   assert.equal(outer.length, 15);
+  assert.equal(misc.length, 11);
 
   zhuangziChapters.forEach((c, idx) => {
     assert.equal(c.chapter, idx + 1);
@@ -54,13 +56,15 @@ test('Nam Hoa Kinh covers 22 chapters (7 Nội thiên + 15 Ngoại thiên) with 
   });
 });
 
-test('Search and speech queue work across all 22 Nam Hoa Kinh chapters and modes', () => {
+test('Search and speech queue work across all 33 Nam Hoa Kinh chapters and modes', () => {
   assert.ok(searchZhuangziChapters('tieu dao du', '', '', false, EMPTY_PERSONAL).some(c => c.chapter === 1));
   assert.ok(searchZhuangziChapters('chim bang', 'noi-thien', '', false, EMPTY_PERSONAL).some(c => c.chapter === 1));
   assert.ok(searchZhuangziChapters('bao dinh', 'noi-thien', '', false, EMPTY_PERSONAL).some(c => c.chapter === 3));
+  assert.ok(searchZhuangziChapters('dao chich', 'tap-thien', '', false, EMPTY_PERSONAL).some(c => c.chapter === 29));
+  assert.ok(searchZhuangziChapters('thien ha', 'tap-thien', '', false, EMPTY_PERSONAL).some(c => c.chapter === 33));
   assert.equal(
-    searchZhuangziChapters('', '', '', true, { ...EMPTY_PERSONAL, zhuangziFavorites: [2, 17] }).map(c => c.chapter).join(','),
-    '2,17'
+    searchZhuangziChapters('', '', '', true, { ...EMPTY_PERSONAL, zhuangziFavorites: [2, 17, 33] }).map(c => c.chapter).join(','),
+    '2,17,33'
   );
 
   for (const ch of zhuangziChapters) {

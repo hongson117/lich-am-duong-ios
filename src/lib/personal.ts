@@ -20,10 +20,12 @@ export type ClassicAllusion = {
   connection: string;
 };
 
+export type ZhuangziSection = 'noi-thien' | 'ngoai-thien' | 'tap-thien';
+
 export type ZhuangziChapter = {
   chapter: number;
-  section: 'noi-thien' | 'ngoai-thien';
-  sectionLabel: 'Nội thiên' | 'Ngoại thiên';
+  section: ZhuangziSection;
+  sectionLabel: 'Nội thiên' | 'Ngoại thiên' | 'Tạp thiên';
   title: string;
   subtitle: string;
   topic: string;
@@ -109,7 +111,7 @@ export function searchChapters(search: string, topic: string, favorites: boolean
 
 export function searchZhuangziChapters(
   search: string,
-  section: '' | 'noi-thien' | 'ngoai-thien',
+  section: '' | ZhuangziSection,
   topic: string,
   favorites: boolean,
   personal: PersonalData
@@ -154,8 +156,8 @@ export function validatePersonal(v: unknown): v is PersonalData {
   if (p.zhuangziFavorites !== undefined) {
     if (
       !Array.isArray(p.zhuangziFavorites) ||
-      p.zhuangziFavorites.length > 22 ||
-      !p.zhuangziFavorites.every(n => Number.isInteger(n) && n >= 1 && n <= 22) ||
+      p.zhuangziFavorites.length > 33 ||
+      !p.zhuangziFavorites.every(n => Number.isInteger(n) && n >= 1 && n <= 33) ||
       new Set(p.zhuangziFavorites).size !== p.zhuangziFavorites.length
     ) {
       return false;
@@ -167,7 +169,7 @@ export function validatePersonal(v: unknown): v is PersonalData {
       typeof p.zhuangziNotes !== 'object' ||
       Array.isArray(p.zhuangziNotes) ||
       !Object.entries(p.zhuangziNotes).every(
-        ([k, value]) => /^([1-9]|1[0-9]|2[0-2])$/.test(k) && typeof value === 'string' && value.length <= 10000
+        ([k, value]) => /^([1-9]|[12][0-9]|3[0-3])$/.test(k) && typeof value === 'string' && value.length <= 10000
       )
     ) {
       return false;
@@ -185,7 +187,7 @@ export function validatePersonal(v: unknown): v is PersonalData {
     }
     const { tao, zhuangzi } = p.readingProgress;
     if (tao !== undefined && (!Number.isInteger(tao) || tao < 1 || tao > 81)) return false;
-    if (zhuangzi !== undefined && (!Number.isInteger(zhuangzi) || zhuangzi < 1 || zhuangzi > 22)) return false;
+    if (zhuangzi !== undefined && (!Number.isInteger(zhuangzi) || zhuangzi < 1 || zhuangzi > 33)) return false;
   }
   return true;
 }

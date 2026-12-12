@@ -17,16 +17,33 @@ const EXTRA_CODAS = ['c'];
 
 export const SYMBOLS: string[] = [...SPECIALS, ...ONSETS, ...VOWELS, ...GLIDES, ...EXTRA_CODAS];
 export const SYMBOL_TO_ID: Record<string, number> = Object.fromEntries(SYMBOLS.map((s, i) => [s, i]));
-const SOUTHERN_PHONE_IDS: Record<string, number> = Object.fromEntries(
-  ['ɹ', 'ʂ', 'ʈ'].map((phone, index) => [phone, SYMBOLS.length + index])
-);
-const SOUTHERN_INITIALS: [string, string][] = [
-  ['r', 'ɹ'],
-  ['s', 'ʂ'],
-  ['tr', 'ʈ'],
-  ['gi', 'j'],
-  ['d', 'j'],
-];
+const BI_VI_EXTRA_IDS: Record<string, number> = {
+  'ɹ': 47,
+  'ʂ': 48,
+  'ʈ': 49,
+};
+const BI_PUNCT_IDS: Record<string, number> = {
+  '"': 110,
+  "'": 111,
+  '(': 112,
+  ')': 113,
+  '…': 114,
+};
+const BI_PUNCT_MAP: Record<string, string> = {
+  '“': '"',
+  '”': '"',
+  '«': '"',
+  '»': '"',
+  '‘': "'",
+  '’': "'",
+  '–': '—',
+  '-': '—',
+  '...': '…',
+};
+const BI_UNK_ID = 109;
+const BI_CLAUSE_PUNCT_IDS = new Set([8, 9, 10]);
+const BI_CLOSING_QUOTE_IDS = new Set([110, 111, 113]);
+const BI_TOKEN_RE = /([↑↓→]?)([A-Za-zÀ-ỹà-ỹ]+)(‿?)|\.{3}|[,.;:!?—–“”"'‘’«»()…-]/gu;
 
 const TONE_COMBINING: Record<string, number> = {
   '\u0300': 2, // huyền
@@ -428,7 +445,16 @@ function expandWords(s: string): string {
   });
 }
 
-function pauseMarks(s: string): string {
+const SOUTHERN_PHONE_IDS = BI_VI_EXTRA_IDS;
+const SOUTHERN_INITIALS: [string, string][] = [
+  ['r', 'ɹ'],
+  ['s', 'ʂ'],
+  ['tr', 'ʈ'],
+  ['gi', 'j'],
+  ['d', 'j'],
+];
+
+function pauseMarks(s: string, keepQuotes = false): string {
   const isLowerChar = (ch: string) => ch !== '' && ch.toLowerCase() === ch && ch.toUpperCase() !== ch;
   s = s.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim();
   s = s.replace(/(?:^|(?<=\n))[ \t]*[-*•+–—][ \t]+/g, '•');
@@ -439,13 +465,19 @@ function pauseMarks(s: string): string {
   });
   s = s.replace(/•/g, ' ');
   s = s.replace(/(?<![A-Za-zÀ-ỹ])[vV]\.\s?[vV]\.?(?![A-Za-zÀ-ỹ])/g, 'vân vân');
-  s = s.replace(/(?:…|\.{2,})(\s*)(\S?)/g, (_, _w, n) => (n ? (isLowerChar(n) ? ', ' : '. ') + n : '.'));
+  if (!keepQuotes) {
+    s = s.replace(/(?:…|\.{2,})(\s*)(\S?)/g, (_, _w, n) => (n ? (isLowerChar(n) ? ', ' : '. ') + n : '.'));
+  } else {
+    s = s.replace(/\.{2,}/g, '…');
+  }
   s = s.replace(/(?<![A-Za-zÀ-ỹ])([A-ZĐ])\.(?=\s?[A-ZĐ])/g, '$1 ');
   s = s.replace(/(?<=\s)[-–—](?=\s)/g, '—');
   s = s.replace(/(?<![\p{L}\p{N}_.,/–—-])([0-9]+(?:[.,][0-9]+)*)\s?[-–]\s?([0-9]+(?:[.,][0-9]+)*)(?![\p{L}\p{N}_/–—-]|[.,][0-9])/gu, (m, a, b) =>
     Number(a.replaceAll('.', '').replaceAll(',', '.')) < Number(b.replaceAll('.', '').replaceAll(',', '.')) ? `${a} đến ${b}` : m);
-  s = s.replace(/\s*[(\[{]\s*/g, ', ');
-  s = s.replace(/\s*[)\]}]/g, ',');
+  if (!keepQuotes) {
+    s = s.replace(/\s*[(\[{]\s*/g, ', ');
+    s = s.replace(/\s*[)\]}]/g, ',');
+  }
   s = s.replace(/\s+([,.;:?!])/g, '$1');
   s = s.replace(/,(?:\s*,)+/g, ',');
   s = s.replace(/,\s*([.;:?!—])/g, '$1');
@@ -454,13 +486,16 @@ function pauseMarks(s: string): string {
   return s.replace(/^[,\s]+/, '');
 }
 
-export function normalizeText(text: string): string {
+export function normalizeText(text: string, keepQuotes = false): string {
   let s = text.normalize('NFC')
     .replace(/[\u00d0\u0189]/g, 'Đ').replace(/[\u00f0\u0256]/g, 'đ')
     .replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '');
-  s = pauseMarks(s).replaceAll('–', '—')
-    .replaceAll('“', '').replaceAll('”', '').replaceAll('"', '')
-    .replaceAll('‘', '').replaceAll('’', '').replaceAll("'", '');
+  s = pauseMarks(s, keepQuotes).replaceAll('–', '—');
+  if (!keepQuotes) {
+    s = s
+      .replaceAll('“', '').replaceAll('”', '').replaceAll('"', '')
+      .replaceAll('‘', '').replaceAll('’', '').replaceAll("'", '');
+  }
   s = s.replace(/(ngày\s+)?\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/gi, (_, p, d, mo, y) =>
     `${p || 'ngày '}${numberToWords(Number(d))} tháng ${numberToWords(Number(mo))} năm ${numberToWords(Number(y))}`);
   s = expandSymbols(s);
@@ -660,10 +695,13 @@ export function splitIntoOnnxChunks(text: string, maxChars = 175, southern = fal
   const rawSentences = cleaned.match(/[^.!?;:]+[.!?;:]*/g) ?? [cleaned];
   const chunks: string[] = [];
 
+  const fitsCap = (candidate: string) =>
+    candidate.length <= maxChars && phonemize(candidate, true).phonemeIds.length <= 220;
+
   const pushChunk = (piece: string) => {
     const trimmed = piece.trim();
     if (!trimmed) return;
-    if (trimmed.length <= maxChars && phonemize(trimmed, southern).phonemeIds.length <= 230) {
+    if (fitsCap(trimmed)) {
       chunks.push(trimmed);
       return;
     }
@@ -671,11 +709,11 @@ export function splitIntoOnnxChunks(text: string, maxChars = 175, southern = fal
     let buf = '';
     for (const sp of subParts) {
       const candidate = buf ? `${buf}, ${sp}` : sp;
-      if (candidate.length <= maxChars && phonemize(candidate, southern).phonemeIds.length <= 230) {
+      if (fitsCap(candidate)) {
         buf = candidate;
       } else {
         if (buf) chunks.push(buf);
-        if (sp.length <= maxChars && phonemize(sp, southern).phonemeIds.length <= 230) {
+        if (fitsCap(sp)) {
           buf = sp;
         } else {
           // Last-resort word split if a single clause exceeds token cap
@@ -683,7 +721,7 @@ export function splitIntoOnnxChunks(text: string, maxChars = 175, southern = fal
           let wbuf = '';
           for (const w of words) {
             const wc = wbuf ? `${wbuf} ${w}` : w;
-            if (wc.length <= maxChars && phonemize(wc, southern).phonemeIds.length <= 230) {
+            if (fitsCap(wc)) {
               wbuf = wc;
             } else {
               if (wbuf) chunks.push(wbuf);
@@ -702,7 +740,7 @@ export function splitIntoOnnxChunks(text: string, maxChars = 175, southern = fal
     const t = s.trim();
     if (!t) continue;
     const combined = sentBuf ? `${sentBuf} ${t}` : t;
-    if (combined.length <= maxChars && phonemize(combined, southern).phonemeIds.length <= 230) {
+    if (fitsCap(combined)) {
       sentBuf = combined;
     } else {
       if (sentBuf) pushChunk(sentBuf);
@@ -710,6 +748,7 @@ export function splitIntoOnnxChunks(text: string, maxChars = 175, southern = fal
     }
   }
   if (sentBuf) pushChunk(sentBuf);
+  void southern;
   return chunks;
 }
 
@@ -729,5 +768,200 @@ export function prepareOnnxUtterance(text: string, southern = false): OnnxUttera
     sylPos: utt.sylPos,
     stressFlat: stressFeatures(utt),
     normalizedText: utt.normalizedText,
+  };
+}
+
+export type BilingualViUtterancePayload = {
+  phonemeIds: number[];
+  toneIds: number[];
+  lexicalStress: number[];
+  sylPos: number[];
+  langId: number[];
+  isPause: number[];
+  stressVi: number[];
+  discourseFlags: number[];
+  normalizedText: string;
+};
+
+type BilingualRow = {
+  id: number;
+  tone: number;
+  stress: number;
+  pos: number;
+  lang: number;
+  sv: [number, number, number];
+  flags: number[];
+};
+
+const BI_ZERO_STRESS: [number, number, number] = [0, 0, 0];
+
+function biStructureRow(id: number, dialogue: boolean): BilingualRow {
+  return {
+    id,
+    tone: 0,
+    stress: 0,
+    pos: 3,
+    lang: 0,
+    sv: BI_ZERO_STRESS,
+    flags: [0, 0, 0, 0, +!dialogue, +dialogue, 0, 0, 0, 0, 0, 0],
+  };
+}
+
+export function classifyChunkEnd(phonemeIds: number[]): 'comma' | 'clause' | 'sentence' {
+  if (!phonemeIds.length) return 'sentence';
+  let k = phonemeIds.length - 1;
+  if (phonemeIds[k] === 2) k--;
+  while (k >= 1 && BI_CLOSING_QUOTE_IDS.has(phonemeIds[k])) k--;
+  const id = k >= 1 ? phonemeIds[k] : 0;
+  if (id === 4) return 'comma';
+  if (BI_CLAUSE_PUNCT_IDS.has(id)) return 'clause';
+  return 'sentence';
+}
+
+export function prepareBilingualViUtterance(
+  text: string,
+  speakerId: 0 | 1 = 0
+): BilingualViUtterancePayload {
+  const normalizedText = normalizeText(text.normalize('NFC'), true);
+  let dialogue = false;
+  let turn = false;
+  let dots = false;
+  let left = false;
+  let sentence = 1;
+  let clause = 1;
+  let paragraph = 1;
+  let owner = 0;
+  let tied = false;
+
+  const rows: BilingualRow[] = [biStructureRow(1, dialogue)];
+  const mark = (a: number, b: number, flagIndex: number) => {
+    for (let i = a; i < b; i++) rows[i].flags[flagIndex] = 1;
+  };
+
+  const blocks = normalizedText.match(/[^\r\n]+|[\r\n]+/g) ?? [];
+  for (const block of blocks) {
+    if (/^[\r\n]/.test(block)) {
+      const index = rows.length;
+      mark(Math.max(paragraph, index - 1), index, 1);
+      paragraph = clause = sentence = index;
+      dots = left = tied = false;
+      continue;
+    }
+
+    for (const m of block.matchAll(BI_TOKEN_RE)) {
+      const raw = m[0];
+      const markSym = m[1];
+      const piece = m[2];
+      const tieMark = m[3];
+      const index = rows.length;
+
+      if (piece) {
+        if (rows[rows.length - 1].lang !== 0) {
+          rows.push(biStructureRow(3, dialogue));
+        }
+        const level = tied || tieMark ? (markSym === '' && !tieMark ? 5 : STRESS_LEVEL[markSym]) : 0;
+        tied = Boolean(tieMark);
+        const row = STRESS_TABLE[level];
+
+        const syllable = phonemizeSyllable(piece);
+        if (syllable[0]?.[2] === 0) {
+          const [plain] = stripTone(piece);
+          const prefix = (speakerId === 1 ? /^(tr|gi|r|s|d)/ : /^(tr|r)/).exec(plain)?.[1];
+          if (prefix) {
+            const mapped: Record<string, string> = { tr: 'ʈ', gi: 'j', r: 'ɹ', s: 'ʂ', d: 'j' };
+            syllable[0] = [mapped[prefix], syllable[0][1], 0];
+          }
+        }
+        if (!syllable.length) continue;
+
+        const first = rows.length;
+        const emphatic = /^[^\p{Ll}]*\p{Lu}{2}/u.test(piece) || ['chính', 'nhất'].includes(piece.toLowerCase());
+        for (const [ph, tone, pos] of syllable) {
+          const id = SYMBOL_TO_ID[ph] ?? BI_VI_EXTRA_IDS[ph] ?? BI_UNK_ID;
+          const isROnset = ph === 'ɹ' && pos === 0;
+          let sv: [number, number, number];
+          if (!row) {
+            sv = [level === 4 ? 0 : isROnset ? 1.12 : 1, 0, 0];
+          } else {
+            const baseDur = Math.max(0.3, 1 + (row[pos] - 1));
+            sv = [isROnset ? Math.max(baseDur, 1.05) : baseDur, row[3], row[4]];
+          }
+          rows.push({
+            id,
+            tone,
+            stress: 0,
+            pos,
+            lang: 1,
+            sv,
+            flags: [0, 0, 0, 0, +!dialogue, +dialogue, 0, 0, 0, 0, 0, 0],
+          });
+        }
+
+        if (index === paragraph) mark(first, rows.length, 0);
+        if (turn) mark(first, rows.length, 6);
+        if (left) mark(first, rows.length, 2);
+        if (emphatic) mark(first, rows.length, 10);
+        turn = false;
+        owner++;
+        continue;
+      }
+
+      tied = false;
+      const sym = BI_PUNCT_MAP[raw] ?? raw;
+      const pid = SYMBOL_TO_ID[sym] ?? BI_PUNCT_IDS[sym];
+      if (pid === undefined) continue;
+      if (sym === '"' || raw === '‘' || raw === '’') {
+        dialogue = '“‘«'.includes(raw) || (!'”’»'.includes(raw) && !dialogue);
+        turn = dialogue;
+      }
+      rows.push(biStructureRow(pid, dialogue));
+      if (sym === ',' || sym === ';' || sym === ':' || sym === '—') {
+        mark(clause, index + 1, 3);
+        clause = index + 1;
+        left = true;
+        if (sym === '—' && index === paragraph) {
+          dialogue = true;
+          turn = true;
+        }
+      }
+      if (sym === '…') dots = true;
+      if (sym === '.' || sym === '?' || sym === '!') {
+        if (sym === '?') mark(sentence, index + 1, dots ? 8 : 7);
+        if (sym === '!') mark(sentence, index + 1, 9);
+        sentence = clause = index + 1;
+        dots = false;
+        left = false;
+      }
+    }
+  }
+
+  if (owner === 0) {
+    return {
+      phonemeIds: [],
+      toneIds: [],
+      lexicalStress: [],
+      sylPos: [],
+      langId: [],
+      isPause: [],
+      stressVi: [],
+      discourseFlags: [],
+      normalizedText,
+    };
+  }
+
+  mark(paragraph, Math.min(paragraph + 1, rows.length), 0);
+  mark(rows.length - 1, rows.length, 1);
+  rows.push(biStructureRow(2, dialogue));
+
+  return {
+    phonemeIds: rows.map(r => r.id),
+    toneIds: rows.map(r => r.tone),
+    lexicalStress: rows.map(r => r.stress),
+    sylPos: rows.map(r => r.pos),
+    langId: rows.map(r => r.lang),
+    isPause: rows.map(r => (r.id > 0 && (r.id <= 10 || r.id >= 110) ? 1 : 0)),
+    stressVi: rows.flatMap(r => r.sv),
+    discourseFlags: rows.flatMap(r => r.flags),
+    normalizedText,
   };
 }

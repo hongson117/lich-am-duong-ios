@@ -39,9 +39,9 @@ export type AnySpeechMode = SpeechMode | ZhuangziSpeechMode;
 export type PlayerBook = 'tao' | 'zhuangzi';
 
 export const SPEED_OPTIONS: { label: string; rate: number; onnxSpeed: number }[] = [
-  { label: '0.9x', rate: 0.9, onnxSpeed: 0.88 },
-  { label: '1.0x', rate: 1.0, onnxSpeed: 0.96 },
-  { label: '1.15x', rate: 1.15, onnxSpeed: 1.12 },
+  { label: '0.9x', rate: 0.9, onnxSpeed: 0.9 },
+  { label: '1.0x', rate: 1.0, onnxSpeed: 1.0 },
+  { label: '1.15x', rate: 1.15, onnxSpeed: 1.15 },
 ];
 
 type AudioPlayerContextValue = {
@@ -80,7 +80,7 @@ function formatNotificationMeta(
   voice: VoiceId,
   seg: SpeechSegment | undefined
 ): { title: string; subtitle: string } {
-  const voiceLabel = VOICE_PROFILES[voice]?.label ?? 'Nam Minh';
+  const voiceLabel = VOICE_PROFILES[voice]?.label ?? 'Giọng Nam - Vi';
   const subtitle = seg?.label ? `${voiceLabel} · ${seg.label}` : `Giọng ${voiceLabel}`;
   if (targetBook === 'zhuangzi') {
     const ch = zhuangziChapters[chapNum - 1];

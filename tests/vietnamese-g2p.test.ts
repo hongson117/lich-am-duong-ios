@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   SYMBOL_TO_ID,
   SYMBOLS,
+  classifyChunkEnd,
   normalizeDaoGiaText,
   phonemize,
+  prepareBilingualViUtterance,
   prepareOnnxUtterance,
   splitIntoOnnxChunks,
   stressFeatures,
@@ -64,7 +66,40 @@ test('Southern G2P emits Thuc Doan onset IDs 47..49 while Northern stays within 
   assert.equal(payload.stressFlat.length, payload.phonemeIds.length * 3);
 });
 
-test('VOICE_PROFILES defines 1.0x default rate for Nam Minh and 0.9x for Thuc Doan', () => {
+test('VOICE_PROFILES maps Nam-Vi (0) and Nu-Vi (1) at 1.0x default rate', () => {
+  assert.equal(VOICE_PROFILES['nam-minh'].speakerId, 0);
+  assert.equal(VOICE_PROFILES['nam-minh'].label, 'Giọng Nam - Vi');
   assert.equal(VOICE_PROFILES['nam-minh'].defaultRate, 1.0);
-  assert.equal(VOICE_PROFILES['thuc-doan'].defaultRate, 0.9);
+  assert.equal(VOICE_PROFILES['thuc-doan'].speakerId, 1);
+  assert.equal(VOICE_PROFILES['thuc-doan'].label, 'Giọng Nữ - Vi');
+  assert.equal(VOICE_PROFILES['thuc-doan'].defaultRate, 1.0);
+});
+
+test('prepareBilingualViUtterance emits valid 8-tensor features for Nam-Vi (0) and Nu-Vi (1)', () => {
+  const sample = 'Trang Tử nói: “Trăng sáng rừng sâu, gió dịu dàng…”';
+  const male = prepareBilingualViUtterance(sample, 0);
+  const female = prepareBilingualViUtterance(sample, 1);
+
+  for (const [label, utt] of [['Nam-Vi', male], ['Nu-Vi', female]] as const) {
+    const t = utt.phonemeIds.length;
+    assert.ok(t >= 10 && t <= 256, `${label} unexpected length ${t}`);
+    assert.equal(utt.toneIds.length, t);
+    assert.equal(utt.lexicalStress.length, t);
+    assert.equal(utt.sylPos.length, t);
+    assert.equal(utt.langId.length, t);
+    assert.equal(utt.isPause.length, t);
+    assert.equal(utt.stressVi.length, t * 3);
+    assert.equal(utt.discourseFlags.length, t * 12);
+    assert.ok(utt.phonemeIds.every(id => Number.isInteger(id) && id >= 0 && id <= 114));
+    assert.ok(utt.isPause.every(x => x === 0 || x === 1));
+    assert.ok(utt.langId.every(x => x === 0 || x === 1));
+    assert.ok(utt.phonemeIds.includes(47), `${label} missing ɹ (47)`);
+    assert.ok(utt.phonemeIds.includes(49), `${label} missing ʈ (49)`);
+    assert.ok(utt.phonemeIds.includes(110), `${label} missing quote token 110`);
+  }
+
+  assert.ok(!male.phonemeIds.includes(48), 'Nam-Vi should keep Northern s');
+  assert.ok(female.phonemeIds.includes(48), 'Nu-Vi should emit Southern ʂ (48)');
+  assert.equal(classifyChunkEnd(prepareBilingualViUtterance('Hỏi đáp,', 0).phonemeIds), 'comma');
+  assert.equal(classifyChunkEnd(prepareBilingualViUtterance('Hỏi đáp.', 0).phonemeIds), 'sentence');
 });

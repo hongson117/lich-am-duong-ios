@@ -13,11 +13,8 @@ const MARKER = '// --- Lich Am Duong Android Release & Audio Config ---';
 const PROGUARD_MARKER = '# --- Lich Am Duong R8 Rules ---';
 const ONNX_DEP = 'implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")';
 const TTS_PACKAGE_LINE = 'add(vn.lichamduong.app.tts.NamMinhTtsPackage())';
-const MODEL_FILENAMES = [
-  'nam-minh-daogia-v1-fp16.onnx',
-  'thuc-doan-sach-hien-dai-fp16.onnx',
-];
-const BOOK_FILENAMES = ['Dao-Duc-Kinh-81-Chuong.epub', 'Nam-Hoa-Kinh-22-Thien.epub'];
+const MODEL_FILENAMES = ['tiny-voca-bi-v1-fp16.onnx'];
+const BOOK_FILENAMES = ['Dao-Duc-Kinh-81-Chuong.epub', 'Nam-Hoa-Kinh-33-Thien.epub'];
 
 function resolveBundledBookPath(projectRoot, fileName) {
   const candidates = [
@@ -83,6 +80,9 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+import org.json.JSONArray
 
 object NamMinhTtsBridge {
   @Volatile var activeModule: NamMinhTtsModule? = null
@@ -259,11 +259,12 @@ class NamMinhTtsModule(reactContext: ReactApplicationContext) : ReactContextBase
     private const val VOICE_NAM_MINH = "nam-minh"
     private const val VOICE_THUC_DOAN = "thuc-doan"
     private const val SAMPLE_RATE = 24000
-    private val ALLOWED_BOOKS = setOf("Dao-Duc-Kinh-81-Chuong.epub", "Nam-Hoa-Kinh-22-Thien.epub")
+    private const val BILINGUAL_MODEL_KEY = "tiny-voca-bi"
+    private val ALLOWED_BOOKS = setOf("Dao-Duc-Kinh-81-Chuong.epub", "Nam-Hoa-Kinh-33-Thien.epub")
     private data class VoiceSpec(val fileName: String, val stamp: String)
     private val VOICE_SPECS = mapOf(
-      VOICE_NAM_MINH to VoiceSpec("nam-minh-daogia-v1-fp16.onnx", "nam-minh-daogia-v1-fp16-v1"),
-      VOICE_THUC_DOAN to VoiceSpec("thuc-doan-sach-hien-dai-fp16.onnx", "thuc-doan-sach-hien-dai-fp16-v1")
+      VOICE_NAM_MINH to VoiceSpec("tiny-voca-bi-v1-fp16.onnx", "tiny-voca-bi-v1.2-clean-s1200-fp16"),
+      VOICE_THUC_DOAN to VoiceSpec("tiny-voca-bi-v1-fp16.onnx", "tiny-voca-bi-v1.2-clean-s1200-fp16")
     )
   }
 
@@ -274,6 +275,7 @@ class NamMinhTtsModule(reactContext: ReactApplicationContext) : ReactContextBase
 
   @Volatile private var ortEnv: OrtEnvironment? = null
   private val sessions = HashMap<String, OrtSession>()
+  @Volatile private var styleCodebook: Array<FloatArray> = Array(4) { FloatArray(32) }
   @Volatile private var activeTrack: AudioTrack? = null
   @Volatile private var focusRequest: AudioFocusRequest? = null
 
@@ -368,8 +370,10 @@ class NamMinhTtsModule(reactContext: ReactApplicationContext) : ReactContextBase
 
   private fun getOrInitSession(voiceKey: String): OrtSession {
     val resolvedKey = resolveVoiceKey(voiceKey)
+    val spec = VOICE_SPECS.getValue(resolvedKey)
+    val cacheKey = if (spec.fileName == "tiny-voca-bi-v1-fp16.onnx") BILINGUAL_MODEL_KEY else resolvedKey
     synchronized(sessionLock) {
-      val existing = sessions[resolvedKey]
+      val existing = sessions[cacheKey]
       if (existing != null) return existing
       val t0 = SystemClock.elapsedRealtime()
       val modelFile = ensureModelFile(resolvedKey)
@@ -380,8 +384,20 @@ class NamMinhTtsModule(reactContext: ReactApplicationContext) : ReactContextBase
         setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
       }
       val sess = env.createSession(modelFile.absolutePath, opts)
-      sessions[resolvedKey] = sess
-      Log.i(TAG, "Loaded ONNX session (\$resolvedKey) in \${SystemClock.elapsedRealtime() - t0}ms")
+      runCatching {
+        val rawStyles = sess.metadata?.customMetadata?.get("style_codebook")
+        if (!rawStyles.isNullOrEmpty()) {
+          val rows = JSONArray(rawStyles)
+          if (rows.length() == 4) {
+            styleCodebook = Array(4) { i ->
+              val arr = rows.getJSONArray(i)
+              FloatArray(32) { j -> arr.getDouble(j).toFloat() }
+            }
+          }
+        }
+      }
+      sessions[cacheKey] = sess
+      Log.i(TAG, "Loaded ONNX session (\$cacheKey) in \${SystemClock.elapsedRealtime() - t0}ms")
       return sess
     }
   }
@@ -407,6 +423,339 @@ class NamMinhTtsModule(reactContext: ReactApplicationContext) : ReactContextBase
       } catch (t: Throwable) {
         Log.e(TAG, "Warmup failed (\$resolvedKey)", t)
         promise.reject("TTS_WARMUP_ERROR", t.message, t)
+      }
+    }
+  }
+
+  private fun isTrailingPunctToken(id: Long): Boolean =
+    id == 2L || (id in 4L..10L) || (id in 110L..114L)
+
+  private fun targetGapMs(joinEnd: String): Double = when (joinEnd) {
+    "technical" -> 15.0
+    "comma" -> 200.0
+    "clause" -> 300.0
+    "paragraph" -> 580.0
+    else -> 380.0
+  }
+
+  private fun quietEdgeRaw(pcm: FloatArray, first: Boolean, limit: Int): Int {
+    var quiet = 0
+    while (quiet + 240 <= limit) {
+      val at = if (first) quiet else pcm.size - quiet - 240
+      var power = 0.0
+      var corr = 0.0
+      var a = 0.0
+      var b = 0.0
+      var crossings = 0
+      var peak = 0f
+      for (j in 0 until 240) {
+        val x = pcm[at + j]
+        if (!x.isFinite()) return quiet
+        power += (x * x).toDouble()
+        val ax = abs(x)
+        if (ax > peak) peak = ax
+        if (j > 0 && (x >= 0f) != (pcm[at + j - 1] >= 0f)) crossings++
+        if (j >= 96) {
+          val y = pcm[at + j - 96]
+          corr += (x * y).toDouble()
+          a += (x * x).toDouble()
+          b += (y * y).toDouble()
+        }
+      }
+      val rms = sqrt(power / 240.0)
+      if (peak > 0.004f || rms > 0.0012 || (rms > 0.00018 && (crossings > 30 || corr > 0.55 * sqrt(a * b)))) {
+        break
+      }
+      quiet += 240
+    }
+    return quiet
+  }
+
+  private fun trimAndPadAudio(
+    pcm: FloatArray,
+    phonemeIds: LongArray,
+    durations: LongArray?,
+    joinStart: String,
+    joinEnd: String,
+    speed: Float
+  ): FloatArray {
+    if (durations == null || durations.size != phonemeIds.size) return pcm
+    var sumFrames = 0L
+    for (d in durations) {
+      if (d < 0L) return pcm
+      sumFrames += d
+    }
+    if (sumFrames * 256L != pcm.size.toLong()) return pcm
+
+    val leadLimit = minOf(pcm.size.toLong(), durations[0] * 256L).toInt()
+    val leadQuiet = quietEdgeRaw(pcm, true, leadLimit)
+    var trimA = when {
+      joinStart == "technical" -> maxOf(0, leadQuiet - 240)
+      joinStart != "start" -> maxOf(0, leadQuiet - 480)
+      else -> 0
+    }
+
+    var tailFrames = 0L
+    var k = durations.size - 1
+    while (k >= 1 && isTrailingPunctToken(phonemeIds[k])) {
+      tailFrames += durations[k]
+      k--
+    }
+    val tailLimit = minOf((pcm.size - trimA).toLong(), tailFrames * 256L).toInt()
+    val tailQuiet = quietEdgeRaw(pcm, false, tailLimit)
+
+    val spd = speed.toDouble().coerceIn(0.6, 1.5)
+    val nextLead = if (joinEnd == "technical") 240 else 480
+    val targetTail = maxOf(240, ((targetGapMs(joinEnd) / sqrt(spd)) * 24.0).roundToInt() - nextLead)
+
+    var trimB = 0
+    var padB = 0
+    if (joinEnd == "technical") {
+      trimB = maxOf(0, tailQuiet - 240)
+    } else if (tailQuiet > targetTail) {
+      trimB = maxOf(0, minOf(tailQuiet - 240, tailQuiet - targetTail))
+    } else if (tailQuiet < targetTail) {
+      padB = minOf(SAMPLE_RATE, targetTail - tailQuiet)
+    }
+
+    if (pcm.size - trimA - trimB < 960) {
+      trimA = 0
+      trimB = 0
+    }
+    if (trimA == 0 && trimB == 0 && padB == 0) return pcm
+
+    val coreLen = pcm.size - trimA - trimB
+    val out = FloatArray(coreLen + padB)
+    System.arraycopy(pcm, trimA, out, 0, coreLen)
+    val fade = minOf(96, coreLen / 2)
+    for (i in 0 until fade) {
+      if (trimA > 0) out[i] *= i / fade.toFloat()
+      if (trimB > 0 || padB > 0) out[coreLen - 1 - i] *= i / fade.toFloat()
+    }
+    return out
+  }
+
+  private fun streamFloatAudio(myGen: Long, raw: FloatArray, inferMs: Long, logLabel: String, promise: Promise) {
+    var peak = 0f
+    for (sample in raw) {
+      val a = abs(sample)
+      if (a.isFinite() && a > peak) peak = a
+    }
+    val gain = if (peak > 0.96f) (0.96f / peak) else 1f
+    val pcm = ShortArray(raw.size) { i ->
+      val s = raw[i]
+      val v = if (s.isFinite()) (s * gain).coerceIn(-1f, 1f) else 0f
+      (v * 32767f).toInt().toShort()
+    }
+    val durMs = (pcm.size * 1000L) / SAMPLE_RATE
+    Log.i(TAG, "Synthesized (\$logLabel) \${pcm.size} samples (\${durMs}ms) in \${inferMs}ms")
+
+    if (myGen != currentGen.get() || pcm.isEmpty()) {
+      promise.resolve(if (myGen != currentGen.get()) "stopped" else "completed")
+      return
+    }
+
+    var track: AudioTrack? = null
+    try {
+      val minBuf = AudioTrack.getMinBufferSize(
+        SAMPLE_RATE,
+        AudioFormat.CHANNEL_OUT_MONO,
+        AudioFormat.ENCODING_PCM_16BIT
+      )
+      val bufSize = maxOf(minBuf, 8192)
+      track = AudioTrack.Builder()
+        .setAudioAttributes(
+          AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        )
+        .setAudioFormat(
+          AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(SAMPLE_RATE)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build()
+        )
+        .setBufferSizeInBytes(bufSize)
+        .setTransferMode(AudioTrack.MODE_STREAM)
+        .build()
+
+      activeTrack = track
+      requestAudioFocus()
+      track.play()
+
+      var offset = 0
+      val chunk = 2048
+      var stopped = false
+      while (offset < pcm.size) {
+        if (myGen != currentGen.get()) {
+          stopped = true
+          break
+        }
+        while (pausedFlag.get()) {
+          if (myGen != currentGen.get()) {
+            stopped = true
+            break
+          }
+          runCatching {
+            if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.pause()
+          }
+          Thread.sleep(40L)
+        }
+        if (stopped) break
+        if (track.playState != AudioTrack.PLAYSTATE_PLAYING) {
+          runCatching { track.play() }
+        }
+        val count = minOf(chunk, pcm.size - offset)
+        val written = track.write(pcm, offset, count, AudioTrack.WRITE_BLOCKING)
+        if (written <= 0) {
+          stopped = (myGen != currentGen.get())
+          break
+        }
+        offset += written
+      }
+
+      if (!stopped && myGen == currentGen.get()) {
+        val tailSilence = ShortArray(2400)
+        track.write(tailSilence, 0, tailSilence.size, AudioTrack.WRITE_BLOCKING)
+        runCatching { track.stop() }
+        promise.resolve("completed")
+      } else {
+        runCatching {
+          track.pause()
+          track.flush()
+          track.stop()
+        }
+        promise.resolve("stopped")
+      }
+    } finally {
+      if (activeTrack === track) activeTrack = null
+      runCatching { track?.release() }
+    }
+  }
+
+  @ReactMethod
+  fun speakBilingual(
+    speakerId: Int,
+    styleId: Int,
+    phonemeIds: ReadableArray,
+    toneIds: ReadableArray,
+    lexicalStress: ReadableArray,
+    sylPos: ReadableArray,
+    langId: ReadableArray,
+    isPause: ReadableArray,
+    stressVi: ReadableArray,
+    discourseFlags: ReadableArray,
+    speed: Double,
+    pause: Double,
+    joinStart: String?,
+    joinEnd: String?,
+    promise: Promise
+  ) {
+    val sId = speakerId.coerceIn(0, 1)
+    val stId = styleId.coerceIn(0, 3)
+    val voiceKey = if (sId == 1) VOICE_THUC_DOAN else VOICE_NAM_MINH
+    val myGen = currentGen.incrementAndGet()
+    pausedFlag.set(false)
+    stopActiveTrack()
+
+    val n = phonemeIds.size()
+    if (n <= 2) {
+      promise.resolve("completed")
+      return
+    }
+    if (n > 256) {
+      promise.reject("TTS_SPEAK_ERROR", "Đoạn đọc vượt quá giới hạn 256 ký hiệu.")
+      return
+    }
+
+    val pArr = LongArray(n) { phonemeIds.getInt(it).toLong().coerceIn(0L, 114L) }
+    val tArr = LongArray(n) { if (it < toneIds.size()) toneIds.getInt(it).toLong().coerceIn(0L, 6L) else 0L }
+    val lsArr = LongArray(n) { if (it < lexicalStress.size()) lexicalStress.getInt(it).toLong().coerceIn(0L, 2L) else 0L }
+    val sArr = LongArray(n) { if (it < sylPos.size()) sylPos.getInt(it).toLong().coerceIn(0L, 3L) else 3L }
+    val lArr = LongArray(n) { if (it < langId.size()) langId.getInt(it).toLong().coerceIn(0L, 2L) else 0L }
+    val ipArr = LongArray(n) { if (it < isPause.size()) isPause.getInt(it).toLong().coerceIn(0L, 1L) else 0L }
+    val svArr = FloatArray(n * 3) { idx ->
+      if (idx < stressVi.size()) stressVi.getDouble(idx).toFloat() else 0f
+    }
+    val dfArr = FloatArray(n * 12) { idx ->
+      if (idx < discourseFlags.size()) discourseFlags.getDouble(idx).toFloat() else 0f
+    }
+    val spdFloat = speed.toFloat().coerceIn(0.6f, 1.5f)
+    val pauseFloat = pause.toFloat().coerceIn(0.6f, 1.8f)
+
+    executor.execute {
+      if (myGen != currentGen.get()) {
+        promise.resolve("stopped")
+        return@execute
+      }
+      val tensors = ArrayList<OnnxTensor>(13)
+      var results: OrtSession.Result? = null
+      try {
+        val sess = getOrInitSession(voiceKey)
+        val env = ortEnv!!
+        if (myGen != currentGen.get()) {
+          promise.resolve("stopped")
+          return@execute
+        }
+
+        val tInf = SystemClock.elapsedRealtime()
+        fun addLong(data: LongArray, vararg shape: Long): OnnxTensor {
+          val tensor = OnnxTensor.createTensor(env, LongBuffer.wrap(data), shape)
+          tensors.add(tensor)
+          return tensor
+        }
+        fun addFloat(data: FloatArray, vararg shape: Long): OnnxTensor {
+          val tensor = OnnxTensor.createTensor(env, FloatBuffer.wrap(data), shape)
+          tensors.add(tensor)
+          return tensor
+        }
+
+        val inputs = HashMap<String, OnnxTensor>(13)
+        inputs["phoneme_ids"] = addLong(pArr, 1L, n.toLong())
+        inputs["tone_ids"] = addLong(tArr, 1L, n.toLong())
+        inputs["lexical_stress"] = addLong(lsArr, 1L, n.toLong())
+        inputs["syl_pos"] = addLong(sArr, 1L, n.toLong())
+        inputs["lang_id"] = addLong(lArr, 1L, n.toLong())
+        inputs["is_pause"] = addLong(ipArr, 1L, n.toLong())
+        inputs["stress_vi"] = addFloat(svArr, 1L, n.toLong(), 3L)
+        inputs["discourse_flags"] = addFloat(dfArr, 1L, n.toLong(), 12L)
+        inputs["speaker_id"] = addLong(longArrayOf(sId.toLong()), 1L)
+        inputs["style_vec"] = addFloat(styleCodebook[stId], 1L, 32L)
+        inputs["speed"] = addFloat(floatArrayOf(spdFloat), 1L)
+        inputs["pitch_shift"] = addFloat(floatArrayOf(0f), 1L)
+        inputs["pause"] = addFloat(floatArrayOf(pauseFloat), 1L)
+
+        results = sess.run(inputs)
+        val audioVal = (results.get("audio").orElse(null) ?: results.get(0)) as? OnnxTensor
+          ?: throw IllegalStateException("Missing audio tensor")
+        val fb = audioVal.floatBuffer
+        val raw = FloatArray(fb.remaining())
+        fb.get(raw)
+
+        var durations: LongArray? = null
+        val durTensor = results.get("durations").orElse(null) as? OnnxTensor
+        val lb = durTensor?.longBuffer
+        if (lb != null && lb.remaining() == n) {
+          durations = LongArray(n)
+          lb.get(durations)
+        }
+        val inferMs = SystemClock.elapsedRealtime() - tInf
+        val shaped = trimAndPadAudio(raw, pArr, durations, joinStart ?: "start", joinEnd ?: "sentence", spdFloat)
+        streamFloatAudio(myGen, shaped, inferMs, "bi-spk\$sId", promise)
+      } catch (t: Throwable) {
+        if (myGen != currentGen.get()) {
+          promise.resolve("stopped")
+        } else {
+          Log.e(TAG, "ONNX speakBilingual error", t)
+          promise.reject("TTS_SPEAK_ERROR", t.message, t)
+        }
+      } finally {
+        runCatching { results?.close() }
+        for (tensor in tensors) {
+          runCatching { tensor.close() }
+        }
       }
     }
   }
@@ -751,6 +1100,11 @@ const withOnnxTtsAssetsAndNative = (config) =>
 
       const destTtsDir = path.join(platformProjectRoot, 'app', 'src', 'main', 'assets', 'tts');
       fs.mkdirSync(destTtsDir, { recursive: true });
+      for (const existing of fs.readdirSync(destTtsDir)) {
+        if (existing.endsWith('.onnx')) {
+          fs.rmSync(path.join(destTtsDir, existing), { force: true });
+        }
+      }
       const bundledModels = [];
       for (const modelName of MODEL_FILENAMES) {
         const srcModel = resolveOnnxModelPath(projectRoot, modelName);
@@ -834,7 +1188,12 @@ const withReleaseSigningAndOnnxDeps = (config) =>
     if (!contents.includes('onnxruntime-android')) {
       contents = contents.replace(
         'implementation("com.facebook.react:react-android")',
-        `implementation("com.facebook.react:react-android")\n    ${ONNX_DEP}`
+        `implementation("com.facebook.react:react-android")\n    ${ONNX_DEP}\n    implementation("androidx.activity:activity-ktx:1.10.1")`
+      );
+    } else if (!contents.includes('androidx.activity:activity-ktx')) {
+      contents = contents.replace(
+        ONNX_DEP,
+        `${ONNX_DEP}\n    implementation("androidx.activity:activity-ktx:1.10.1")`
       );
     }
 
@@ -881,9 +1240,8 @@ const withR8ProguardRules = (config) =>
       const existing = fs.existsSync(proguardPath)
         ? fs.readFileSync(proguardPath, 'utf8')
         : '';
-      if (existing.includes(PROGUARD_MARKER)) {
-        return modConfig;
-      }
+      const markerIdx = existing.indexOf(PROGUARD_MARKER);
+      const baseRules = (markerIdx >= 0 ? existing.slice(0, markerIdx) : existing).trimEnd();
 
       const rulesSnippet = `
 ${PROGUARD_MARKER}
@@ -896,8 +1254,66 @@ ${PROGUARD_MARKER}
     @android.webkit.JavascriptInterface <methods>;
 }
 -keep class expo.modules.webview.** { *; }
+
+# Strip deprecated Android 15 edge-to-edge Window bar color getters/setters from R8 release DEX
+-assumenosideeffects class android.view.Window {
+    void setStatusBarColor(int);
+    void setNavigationBarColor(int);
+    void setNavigationBarDividerColor(int);
+    int getStatusBarColor() return 0;
+    int getNavigationBarColor() return 0;
+}
+# Edge-to-edge is always active (edgeToEdgeEnabled=true); let R8 dead-code-eliminate the legacy
+# !isEdgeToEdgeFeatureFlagOn branches in statusBarHide/statusBarShow that write deprecated
+# LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES (1) / DEFAULT (0), while keeping WindowInsetsControllerCompat.
+-assumevalues class com.facebook.react.views.view.WindowUtilKt {
+    private static boolean isEdgeToEdgeFeatureFlagOn return true;
+    public static boolean isEdgeToEdgeFeatureFlagOn() return true;
+}
 `;
-      fs.writeFileSync(proguardPath, `${existing.trimEnd()}\n${rulesSnippet}`, 'utf8');
+      fs.writeFileSync(proguardPath, `${baseRules}\n${rulesSnippet}`, 'utf8');
+      return modConfig;
+    },
+  ]);
+
+const withVersionedEdgeToEdgeStyles = (config) =>
+  withDangerousMod(config, [
+    'android',
+    async (modConfig) => {
+      const resRoot = path.join(
+        modConfig.modRequest.platformProjectRoot,
+        'app',
+        'src',
+        'main',
+        'res'
+      );
+      const v29Dir = path.join(resRoot, 'values-v29');
+      const v35Dir = path.join(resRoot, 'values-v35');
+      fs.mkdirSync(v29Dir, { recursive: true });
+      fs.mkdirSync(v35Dir, { recursive: true });
+
+      const v29Styles = `<resources>
+  <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:enforceStatusBarContrast">false</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+  </style>
+</resources>
+`;
+      const v35Styles = `<resources>
+  <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+  </style>
+</resources>
+`;
+      fs.writeFileSync(path.join(v29Dir, 'styles.xml'), v29Styles, 'utf8');
+      fs.writeFileSync(path.join(v35Dir, 'styles.xml'), v35Styles, 'utf8');
       return modConfig;
     },
   ]);
@@ -923,6 +1339,17 @@ const withCleanEdgeToEdgeStyles = (config) =>
 const withAndroidAdaptiveOrientation = (config) =>
   withAndroidManifest(config, (modConfig) => {
     const manifest = modConfig.modResults.manifest;
+    manifest['supports-screens'] = [
+      {
+        $: {
+          'android:smallScreens': 'true',
+          'android:normalScreens': 'true',
+          'android:largeScreens': 'true',
+          'android:xlargeScreens': 'true',
+          'android:anyDensity': 'true',
+        },
+      },
+    ];
     if (!Array.isArray(manifest['uses-permission'])) {
       manifest['uses-permission'] = [];
     }
@@ -945,6 +1372,7 @@ const withAndroidAdaptiveOrientation = (config) =>
       for (const activity of application.activity) {
         if (activity.$?.['android:name'] === '.MainActivity') {
           delete activity.$['android:screenOrientation'];
+          activity.$['android:resizeableActivity'] = 'true';
         }
       }
     }
@@ -971,6 +1399,7 @@ module.exports = function withAndroidReleaseConfig(config) {
   config = withReleaseSigningAndOnnxDeps(config);
   config = withR8ProguardRules(config);
   config = withCleanEdgeToEdgeStyles(config);
+  config = withVersionedEdgeToEdgeStyles(config);
   config = withAndroidAdaptiveOrientation(config);
   return config;
 };

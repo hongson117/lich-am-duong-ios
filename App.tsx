@@ -64,7 +64,8 @@ export default function App() {
 function Application() {
   const inset = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const isTablet = width >= 720;
+  const isTablet = width >= 600;
+  const isWideTablet = width >= 840;
 
   const [tab, setTab] = useState('today');
   const [today, setToday] = useState(todayVietnam);
@@ -353,23 +354,79 @@ function Application() {
         }
       }}
     >
-      <View style={styles.background}>
+      <View style={[styles.background, isTablet && { backgroundColor: C.bg }]}>
       <StatusBar style="dark" />
       <View
         style={[
           styles.app,
-          { maxWidth: isTablet ? 740 : 520, paddingTop: Math.max(inset.top, Platform.OS === 'web' ? 12 : 0) },
+          {
+            maxWidth: isWideTablet ? '100%' : isTablet ? 780 : 520,
+            flexDirection: isWideTablet ? 'row' : 'column',
+            paddingTop: isWideTablet ? 0 : Math.max(inset.top, Platform.OS === 'web' ? 12 : 0),
+          },
         ]}
       >
-        <View style={[styles.header, isTablet && { paddingHorizontal: 28 }]}>
+        {isWideTablet && (
+          <View
+            style={[
+              styles.rail,
+              {
+                paddingTop: Math.max(inset.top, Platform.OS === 'web' ? 16 : 12),
+                paddingBottom: Math.max(inset.bottom, 16),
+                paddingLeft: Math.max(inset.left, 8),
+              },
+            ]}
+          >
+            <Image source={require('./assets/logo-ui.webp')} style={{ width: 44, height: 44, borderRadius: 12, marginBottom: 14 }} />
+            <View style={{ flex: 1, width: '100%', gap: 8, alignItems: 'center' }}>
+              {TABS.map(t => (
+                <Pressable
+                  accessibilityRole="tab"
+                  accessibilityLabel={t.title}
+                  accessibilityState={{ selected: t.id === tab }}
+                  aria-selected={t.id === tab}
+                  onPress={() => navigate(t.id)}
+                  key={t.id}
+                  style={styles.railTab}
+                >
+                  <View style={[styles.railIcon, t.id === tab && { backgroundColor: C.pale }]}>
+                    <Icon name={t.id === tab ? t.activeIcon : t.icon} size={22} color={t.id === tab ? C.green : '#818A7B'} />
+                  </View>
+                  <Text style={{ fontSize: 11, fontWeight: t.id === tab ? '700' : '500', color: t.id === tab ? C.green : C.muted, textAlign: 'center' }}>
+                    {t.title}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            <IconButton name="information-circle-outline" label="Thông tin ứng dụng" onPress={() => setInfo(true)} />
+          </View>
+        )}
+        <View
+          style={{
+            flex: 1,
+            minWidth: 0,
+            paddingTop: isWideTablet ? Math.max(inset.top, Platform.OS === 'web' ? 12 : 0) : 0,
+          }}
+        >
+        <View
+          style={[
+            styles.header,
+            isTablet && { paddingHorizontal: 28 },
+            isWideTablet && { paddingHorizontal: 32, paddingBottom: 10 },
+          ]}
+        >
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Image source={require('./assets/logo-ui.webp')} style={{ width: 37, height: 37, borderRadius: 10 }} />
+            {!isWideTablet && (
+              <Image source={require('./assets/logo-ui.webp')} style={{ width: 37, height: 37, borderRadius: 10 }} />
+            )}
             <View style={{ flexShrink: 1 }}>
               <Text numberOfLines={1} style={styles.brand}>Lịch Âm Dương 2027 – Đạo Gia</Text>
               <Text numberOfLines={1} style={styles.tagline}>NẾP VIỆT · LÃO TRANG TRONG TỪNG NGÀY</Text>
             </View>
           </View>
-          <IconButton name="information-circle-outline" label="Thông tin ứng dụng" onPress={() => setInfo(true)} />
+          {!isWideTablet && (
+            <IconButton name="information-circle-outline" label="Thông tin ứng dụng" onPress={() => setInfo(true)} />
+          )}
         </View>
         {!!storageError && (
           <View style={{ backgroundColor: C.peach, padding: 12, gap: 7 }}>
@@ -386,7 +443,11 @@ function Application() {
         )}
         <ScrollView
           ref={scroll}
-          contentContainerStyle={[styles.content, isTablet && { paddingHorizontal: 28 }]}
+          contentContainerStyle={[
+            styles.content,
+            isTablet && { paddingHorizontal: 28 },
+            isWideTablet && { maxWidth: 1120, width: '100%', alignSelf: 'center', paddingHorizontal: 32, gap: 20 },
+          ]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
@@ -479,25 +540,28 @@ function Application() {
             }
           }}
         />
-        <View style={[styles.tabs, { paddingBottom: Math.max(inset.bottom, 13) }]}>
-          {TABS.map(t => (
-            <Pressable
-              accessibilityRole="tab"
-              accessibilityLabel={t.title}
-              accessibilityState={{ selected: t.id === tab }}
-              aria-selected={t.id === tab}
-              onPress={() => navigate(t.id)}
-              key={t.id}
-              style={styles.tab}
-            >
-              <View style={[styles.tabIcon, t.id === tab && { backgroundColor: C.pale }]}>
-                <Icon name={t.id === tab ? t.activeIcon : t.icon} size={22} color={t.id === tab ? C.green : '#818A7B'} />
-              </View>
-              <Text style={{ fontSize: 10, fontWeight: t.id === tab ? '700' : '500', color: t.id === tab ? C.green : C.muted }}>
-                {t.title}
-              </Text>
-            </Pressable>
-          ))}
+        {!isWideTablet && (
+          <View style={[styles.tabs, { paddingBottom: Math.max(inset.bottom, 13) }]}>
+            {TABS.map(t => (
+              <Pressable
+                accessibilityRole="tab"
+                accessibilityLabel={t.title}
+                accessibilityState={{ selected: t.id === tab }}
+                aria-selected={t.id === tab}
+                onPress={() => navigate(t.id)}
+                key={t.id}
+                style={styles.tab}
+              >
+                <View style={[styles.tabIcon, t.id === tab && { backgroundColor: C.pale }]}>
+                  <Icon name={t.id === tab ? t.activeIcon : t.icon} size={22} color={t.id === tab ? C.green : '#818A7B'} />
+                </View>
+                <Text style={{ fontSize: 10, fontWeight: t.id === tab ? '700' : '500', color: t.id === tab ? C.green : C.muted }}>
+                  {t.title}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
         </View>
         {editor !== null && (
           <MemorialEditor value={editor === 'new' ? null : editor} onSave={save} onDelete={remove} onClose={() => setEditor(null)} />
@@ -555,19 +619,19 @@ function Application() {
         <Sheet visible={info} title="Về Lịch Âm Dương 2027 – Đạo Gia" onClose={() => setInfo(false)}>
           <Image source={require('./assets/logo-ui.webp')} style={{ width: 150, height: 150, alignSelf: 'center', borderRadius: 32 }} />
           <Text style={[s.title, { textAlign: 'center' }]}>Lịch Âm Dương 2027 – Đạo Gia</Text>
-          <Text style={[s.body, { textAlign: 'center' }]}>Gìn giữ nếp Việt · Phiên bản 1.1.3</Text>
+          <Text style={[s.body, { textAlign: 'center' }]}>Gìn giữ nếp Việt · Phiên bản 1.1.5</Text>
           <Card>
             <Text style={s.bodyStrong}>Lịch Việt Nam & Tiết lệ Đạo Gia · 1900–2100</Text>
             <Text style={s.body}>
               Âm lịch được tính từ điểm sóc và trung khí thiên văn với múi giờ cố định UTC+7, kèm bảng 60 Hoa Giáp Ngũ Hành Nạp Âm, Tam Nguyên, Ngũ Lạp, Bát Tiết, 12 Tích Quái theo tháng, 60 Quẻ Trực Nhật theo ngày, Lập quẻ Mai Hoa 64 quẻ và nhịp dưỡng sinh theo 12 canh giờ mang tính tham khảo văn hóa.
             </Text>
-            <Text style={s.bodyStrong}>Đạo Đức Kinh (81) & Nam Hoa Kinh (22)</Text>
+            <Text style={s.bodyStrong}>Đạo Đức Kinh (81) & Nam Hoa Kinh (33)</Text>
             <Text style={s.body}>
-              Đạo Đức Kinh gồm 81 chương bản Vương Bật kèm thơ 4 câu, phiên âm Hán Việt, dịch nghĩa, điển tích, 81 tranh minh họa và chú giải Ngô Tất Tố – Nguyễn Đức Tịnh (1942). Nam Hoa Kinh (Trang Tử) gồm đủ 7 Nội thiên và 15 Ngoại thiên với thơ 8 câu lục bát, 61 điển tích, 22 tranh thủy mặc và nguyên văn dịch mới trọn vẹn từ nguyên tác chữ Hán Quách Tượng.
+              Đạo Đức Kinh gồm 81 chương bản Vương Bật kèm thơ 4 câu, phiên âm Hán Việt, dịch nghĩa, điển tích, 81 tranh minh họa và chú giải Ngô Tất Tố – Nguyễn Đức Tịnh (1942). Nam Hoa Kinh (Trang Tử) gồm trọn bộ 7 Nội thiên, 15 Ngoại thiên và 11 Tạp thiên với thơ 8 câu lục bát, 92 điển tích, 33 tranh thủy mặc và nguyên văn dịch mới trọn vẹn từ nguyên tác chữ Hán Quách Tượng.
             </Text>
-            <Text style={s.bodyStrong}>Giọng đọc Nam Minh – Thục Đoan</Text>
+            <Text style={s.bodyStrong}>Giọng đọc Nam - Vi & Nữ - Vi</Text>
             <Text style={s.body}>
-              Tích hợp hai giọng đọc nam Bắc (Nam Minh) và nữ Nam Bộ (Thục Đoan) xử lý trực tiếp trên thiết bị để đọc cả bản tóm tắt lẫn nguyên văn không cần kết nối mạng và không thu thập dữ liệu.
+              Tích hợp mô hình giọng đọc mới Giọng Nam - Vi và Giọng Nữ - Vi xử lý trực tiếp trên thiết bị để đọc cả bản tóm tắt lẫn nguyên văn không cần kết nối mạng và không thu thập dữ liệu.
             </Text>
             <Text style={s.bodyStrong}>Ngày giỗ & quyền riêng tư</Text>
             <Text style={s.body}>
@@ -643,5 +707,8 @@ const styles = StyleSheet.create({
   tabs: { borderTopWidth: 1, borderColor: '#E6E8DC', backgroundColor: '#FFFEF9', flexDirection: 'row', paddingTop: 9, paddingHorizontal: 8 },
   tab: { flex: 1, alignItems: 'center', gap: 4, minHeight: 50 },
   tabIcon: { paddingHorizontal: 19, paddingVertical: 6, borderRadius: 16 },
+  rail: { width: 96, borderRightWidth: 1, borderColor: '#E6E8DC', backgroundColor: '#FFFEF9', alignItems: 'center', paddingHorizontal: 8 },
+  railTab: { width: '100%', alignItems: 'center', gap: 4, minHeight: 58, justifyContent: 'center', paddingVertical: 6 },
+  railIcon: { width: 56, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   toast: { position: 'absolute', bottom: 95, left: 16, right: 16, backgroundColor: C.ink, borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 5, zIndex: 10 },
 });

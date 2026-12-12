@@ -1,6 +1,6 @@
 import { Text } from './Typography';
 import React, { useState } from 'react';
-import { View, Pressable, Linking, Platform } from 'react-native';
+import { View, Pressable, Linking, Platform, useWindowDimensions } from 'react-native';
 import { ImageBackground, Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Sharing from 'expo-sharing';
@@ -12,11 +12,13 @@ import {
   Chapter,
   PersonalData,
   ZhuangziChapter,
+  ZhuangziSection,
   chapters,
   getZhuangziFullText,
   searchChapters,
   searchZhuangziChapters,
   zhuangziChapters,
+  zhuangziFullText,
 } from '../lib/personal';
 import { BundledBookFilename, extractBundledEpub } from '../native/onnxTts';
 import { C, Card, Icon, Button, Chip, Field, Sheet, s } from './UI';
@@ -39,13 +41,18 @@ export function MindfulnessScreen({
   onZhuangziChapter: (c: ZhuangziChapter) => void;
   onOpenBookReader: (book: 'tao' | 'zhuangzi') => void;
 }) {
+  const { width } = useWindowDimensions();
+  const isWide = width >= 840;
   const [book, setBook] = useState<'tao' | 'zhuangzi' | 'books'>(initialBook);
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState('');
-  const [zzSection, setZzSection] = useState<'' | 'noi-thien' | 'ngoai-thien'>('');
+  const [zzSection, setZzSection] = useState<'' | ZhuangziSection>('');
   const [favorites, setFavorites] = useState(false);
   const [epubBusy, setEpubBusy] = useState<BundledBookFilename | null>(null);
   const [epubNotice, setEpubNotice] = useState('');
+
+  const zzAllusionCount = zhuangziChapters.reduce((sum, c) => sum + c.allusions.length, 0);
+  const zzSectionCount = zhuangziFullText.reduce((sum, c) => sum + c.sections.length, 0);
 
   const taoResult = book === 'tao' ? searchChapters(search, topic, favorites, personal) : [];
   const zzResult =
@@ -111,7 +118,7 @@ export function MindfulnessScreen({
           {book === 'tao'
             ? '81 chương. Một hành trình trở về với mình.'
             : book === 'zhuangzi'
-              ? '22 thiên (7 Nội thiên · 15 Ngoại thiên). Ngụ ngôn sâu sắc, thơ 8 câu & nguyên văn dịch mới.'
+              ? '33 thiên trọn bộ (7 Nội · 15 Ngoại · 11 Tạp thiên). Ngụ ngôn sâu sắc, thơ 8 câu & nguyên văn dịch mới.'
               : 'Đọc liền mạch ngay trong ứng dụng hoặc mở/lưu thẳng 2 tệp EPUB kèm đầy đủ tranh minh họa.'}
         </Text>
       </View>
@@ -158,7 +165,7 @@ export function MindfulnessScreen({
           }}
         >
           <Text numberOfLines={1} style={{ fontSize: 12.5, fontWeight: '700', color: book === 'zhuangzi' ? '#FFFFFF' : C.green }}>
-            Nam Hoa Kinh (22)
+            Nam Hoa Kinh ({zhuangziChapters.length})
           </Text>
         </Pressable>
         <Pressable
@@ -188,7 +195,8 @@ export function MindfulnessScreen({
               <Text style={s.body}>{epubNotice}</Text>
             </Card>
           )}
-          <Card testID="epub-card-tao">
+          <View style={isWide ? { flexDirection: 'row', gap: 18, alignItems: 'stretch' } : { gap: 17 }}>
+          <Card testID="epub-card-tao" style={isWide ? { flex: 1, justifyContent: 'space-between' } : undefined}>
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
               <Image source={chapterArtwork(1).thumbnail} style={{ width: 72, height: 72, borderRadius: 14 }} />
               <View style={{ flex: 1, gap: 4 }}>
@@ -220,19 +228,19 @@ export function MindfulnessScreen({
             </Button>
           </Card>
 
-          <Card testID="epub-card-zhuangzi">
+          <Card testID="epub-card-zhuangzi" style={isWide ? { flex: 1, justifyContent: 'space-between' } : undefined}>
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
               <Image source={zhuangziArtwork(1).thumbnail} style={{ width: 72, height: 72, borderRadius: 14 }} />
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={[s.eyebrow, { color: C.gold }]}>SÁCH KINH ĐIỂN · TRANG TỬ</Text>
-                <Text style={s.sectionTitle}>Nam Hoa Kinh (22 thiên)</Text>
+                <Text style={s.sectionTitle}>Nam Hoa Kinh ({zhuangziChapters.length} thiên)</Text>
                 <Text style={s.small}>
-                  Đủ 7 Nội thiên + 15 Ngoại thiên (99 tiết nguyên văn dịch mới), 22 tranh thủy mặc, 8 câu lục bát & 61 điển tích.
+                  Đủ 7 Nội thiên + 15 Ngoại thiên + 11 Tạp thiên ({zzSectionCount} tiết nguyên văn dịch mới), {zhuangziChapters.length} tranh thủy mặc, 8 câu lục bát & {zzAllusionCount} điển tích.
                 </Text>
               </View>
             </View>
             <View style={s.wrap}>
-              <Chip>Đang đọc: Thiên {personal.readingProgress?.zhuangzi ?? 1}/22</Chip>
+              <Chip>Đang đọc: Thiên {personal.readingProgress?.zhuangzi ?? 1}/{zhuangziChapters.length}</Chip>
               <Chip color={C.gold} bg="#FAF1DC">EPUB có tranh minh họa</Chip>
             </View>
             <Button icon="book-outline" onPress={() => onOpenBookReader('zhuangzi')}>
@@ -243,14 +251,15 @@ export function MindfulnessScreen({
               icon="share-outline"
               disabled={epubBusy !== null}
               onPress={() => {
-                void handleShareEpub('Nam-Hoa-Kinh-22-Thien.epub', 'Nam Hoa Kinh (22 thiên)');
+                void handleShareEpub('Nam-Hoa-Kinh-33-Thien.epub', 'Nam Hoa Kinh (33 thiên)');
               }}
             >
-              {epubBusy === 'Nam-Hoa-Kinh-22-Thien.epub'
+              {epubBusy === 'Nam-Hoa-Kinh-33-Thien.epub'
                 ? 'Đang chuẩn bị file EPUB…'
-                : 'Mở / Lưu file EPUB (22 thiên)'}
+                : 'Mở / Lưu file EPUB (33 thiên)'}
             </Button>
           </Card>
+          </View>
           <Text style={s.small}>
             Gợi ý: Trên Samsung Galaxy Tab hoặc điện thoại Android, bạn có thể mở trực tiếp tệp EPUB bằng ReadEra, Moon+ Reader hoặc Google Play Books để đọc theo kiểu sách điện tử chuyên dụng.
           </Text>
@@ -286,13 +295,14 @@ export function MindfulnessScreen({
       />
 
       {book === 'zhuangzi' && (
-        <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
           {(
             [
-              ['', 'Tất cả (22)', 'zz-section-all'],
-              ['noi-thien', 'Nội thiên (7)', 'zz-section-noi'],
-              ['ngoai-thien', 'Ngoại thiên (15)', 'zz-section-ngoai'],
-            ] as ['' | 'noi-thien' | 'ngoai-thien', string, string][]
+              ['', 'Tất cả (33)', 'zz-section-all'],
+              ['noi-thien', 'Nội (7)', 'zz-section-noi'],
+              ['ngoai-thien', 'Ngoại (15)', 'zz-section-ngoai'],
+              ['tap-thien', 'Tạp (11)', 'zz-section-tap'],
+            ] as ['' | ZhuangziSection, string, string][]
           ).map(([sec, label, tid]) => (
             <Pressable
               key={tid}
@@ -303,12 +313,13 @@ export function MindfulnessScreen({
               style={{
                 flex: 1,
                 paddingVertical: 10,
+                paddingHorizontal: 4,
                 borderRadius: 14,
                 backgroundColor: zzSection === sec ? C.ink : '#E8EEE2',
                 alignItems: 'center',
               }}
             >
-              <Text style={{ fontSize: 12.5, fontWeight: '700', color: zzSection === sec ? '#FFFFFF' : C.ink }}>
+              <Text numberOfLines={1} style={{ fontSize: 12, fontWeight: '700', color: zzSection === sec ? '#FFFFFF' : C.ink }}>
                 {label}
               </Text>
             </Pressable>
@@ -359,12 +370,14 @@ export function MindfulnessScreen({
               <Text style={s.body}>Chưa có chương phù hợp. Thử chủ đề khác hoặc đánh dấu chương bạn muốn đọc lại.</Text>
             </Card>
           )}
+          <View style={isWide ? { flexDirection: 'row', flexWrap: 'wrap', gap: 14 } : { gap: 17 }}>
           {taoResult.map(c => (
             <Pressable
               key={c.chapter}
               accessibilityRole="button"
               accessibilityLabel={`Mở chương ${c.chapter}: ${c.title}`}
               onPress={() => onChapter(c)}
+              style={isWide ? { width: '48.8%' } : undefined}
             >
               <Card>
                 <View style={s.row}>
@@ -385,6 +398,7 @@ export function MindfulnessScreen({
               </Card>
             </Pressable>
           ))}
+          </View>
         </>
       ) : (
         <>
@@ -396,6 +410,7 @@ export function MindfulnessScreen({
               <Text style={s.body}>Chưa có thiên phù hợp. Thử bỏ lọc hoặc tìm theo tên ngụ ngôn khác.</Text>
             </Card>
           )}
+          <View style={isWide ? { flexDirection: 'row', flexWrap: 'wrap', gap: 14 } : { gap: 17 }}>
           {zzResult.map(c => {
             const poemPreview = c.poem.split('\n').slice(0, 2).join('\n');
             const isFav = (personal.zhuangziFavorites ?? []).includes(c.chapter);
@@ -407,6 +422,7 @@ export function MindfulnessScreen({
                 accessibilityRole="button"
                 accessibilityLabel={`Mở thiên ${c.chapter}: ${c.title}`}
                 onPress={() => onZhuangziChapter(c)}
+                style={isWide ? { width: '48.8%' } : undefined}
               >
                 <Card>
                   <View style={s.row}>
@@ -432,6 +448,7 @@ export function MindfulnessScreen({
               </Pressable>
             );
           })}
+          </View>
         </>
       )}
         </>

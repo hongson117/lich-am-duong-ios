@@ -54,7 +54,8 @@ export function HomeScreen({
   memorials: Memorial[];
 }) {
   const { width } = useWindowDimensions();
-  const isTablet = width >= 720;
+  const isTablet = width >= 600;
+  const isWide = width >= 840;
   const lunar = solarToLunar(date);
   const slotKey = `${dateKey(date)}-${hour}-${dailyBookMode}`;
   const [overrideState, setOverrideState] = useState<{ key: string; book: 'tao' | 'zhuangzi' } | null>(null);
@@ -83,18 +84,8 @@ export function HomeScreen({
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const didSwipe = useRef(false);
 
-  return (
+  const heroAndContemplation = (
     <>
-      <View style={s.row}>
-        <View style={{ gap: 7 }}>
-          <Text style={s.eyebrow}>MỖI NGÀY, MỘT NIỀM VUI</Text>
-          <Text style={s.title}>{isToday ? 'Chào ngày mới.' : 'Một ngày để nhớ.'}</Text>
-        </View>
-        <Pressable accessibilityRole="button" onPress={onJump} accessibilityLabel="Chọn ngày" style={hs.round}>
-          <Icon name="calendar-outline" color={C.green} />
-        </Pressable>
-      </View>
-
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Mở lịch tháng"
@@ -123,7 +114,7 @@ export function HomeScreen({
           testID="daily-artwork"
           accessibilityLabel={`Minh họa ${contemplation.book === 'zhuangzi' ? 'Nam Hoa Kinh thiên' : 'Đạo Đức Kinh chương'} ${contemplation.chapter}`}
           source={art.image}
-          style={[hs.heroImage, isTablet && { height: 345 }]}
+          style={[hs.heroImage, isTablet && { height: 350 }]}
           imageStyle={{ opacity: 0.98, width: '100%', height: '100%' }}
           contentFit="cover"
         >
@@ -271,17 +262,21 @@ export function HomeScreen({
         <Pressable accessibilityRole="button" onPress={() => onQuote(contemplation)} style={{ paddingVertical: 8 }}>
           <Text style={s.link}>
             {contemplation.book === 'zhuangzi'
-              ? 'Đọc đủ 8 câu thơ, điển tích, nguyên văn & nghe giọng Nam Minh – Thục Đoan →'
-              : 'Đọc phiên âm, dịch nghĩa, điển tích & nghe giọng Nam Minh – Thục Đoan →'}
+              ? 'Đọc đủ 8 câu thơ, điển tích, nguyên văn & nghe giọng Nam - Vi / Nữ - Vi →'
+              : 'Đọc phiên âm, dịch nghĩa, điển tích & nghe giọng Nam - Vi / Nữ - Vi →'}
           </Text>
         </Pressable>
         <Text style={[s.small, { fontSize: 10 }]}>
           {contemplation.book === 'zhuangzi'
-            ? 'Nam Hoa Kinh (Trang Tử) · Dịch mới sạch bản quyền, thơ 8 câu lục bát & giọng đọc Nam Minh – Thục Đoan.'
+            ? 'Nam Hoa Kinh (Trang Tử) · Dịch mới sạch bản quyền, thơ 8 câu lục bát & giọng đọc Nam - Vi / Nữ - Vi.'
             : 'Phiên âm Hán Việt (bản Vương Bật) · Thơ minh họa, dịch nghĩa, điển tích & chú giải Ngô Tất Tố – Nguyễn Đức Tịnh.'}
         </Text>
       </Card>
+    </>
+  );
 
+  const sideSections = (
+    <>
       <Section title="Nhịp ngày hôm nay" action="Lịch tháng" onPress={onCalendar} />
       <DayDetails date={date} hour={hour} onOpenMaiHoa={onOpenMaiHoa} />
 
@@ -335,6 +330,32 @@ export function HomeScreen({
         ))}
       </Card>
       <RemoteSponsorBanner />
+    </>
+  );
+
+  return (
+    <>
+      <View style={s.row}>
+        <View style={{ gap: 7 }}>
+          <Text style={s.eyebrow}>MỖI NGÀY, MỘT NIỀM VUI</Text>
+          <Text style={s.title}>{isToday ? 'Chào ngày mới.' : 'Một ngày để nhớ.'}</Text>
+        </View>
+        <Pressable accessibilityRole="button" onPress={onJump} accessibilityLabel="Chọn ngày" style={hs.round}>
+          <Icon name="calendar-outline" color={C.green} />
+        </Pressable>
+      </View>
+
+      {isWide ? (
+        <View style={{ flexDirection: 'row', gap: 22, alignItems: 'flex-start' }}>
+          <View style={{ flex: 1.15, gap: 17 }}>{heroAndContemplation}</View>
+          <View style={{ flex: 0.9, gap: 17 }}>{sideSections}</View>
+        </View>
+      ) : (
+        <>
+          {heroAndContemplation}
+          {sideSections}
+        </>
+      )}
       <Text style={hs.footer}>Gìn giữ nếp Việt · Đón những ngày lành</Text>
     </>
   );

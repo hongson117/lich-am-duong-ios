@@ -38,13 +38,13 @@ for (const native of manifest.nativeImages) {
   if (digest(data) !== native.sha256) throw new Error('Invalid native image ' + native.image);
 }
 
-// Validate 22 Nam Hoa Kinh (Zhuangzi) WebP artworks
+// Validate 33 Nam Hoa Kinh (Zhuangzi) WebP artworks
 const zzManifest = JSON.parse(await fs.readFile('docs/ZHUANGZI-ARTWORK-MANIFEST.json', 'utf8'));
-if (zzManifest.count !== 22 || !Array.isArray(zzManifest.images) || zzManifest.images.length !== 22 || new Set(zzManifest.images.map(x => x.detailSHA256)).size !== 22) {
-  throw new Error('Need 22 unique Nam Hoa Kinh artworks');
+if (zzManifest.count !== 33 || !Array.isArray(zzManifest.images) || zzManifest.images.length !== 33 || new Set(zzManifest.images.map(x => x.detailSHA256)).size !== 33) {
+  throw new Error('Need 33 unique Nam Hoa Kinh artworks');
 }
 let zzBytes = 0;
-for (let i = 0; i < 22; i++) {
+for (let i = 0; i < 33; i++) {
   const item = zzManifest.images[i];
   if (item.chapter !== i + 1) throw new Error('Wrong chapter ordering in Zhuangzi manifest: ' + item.chapter);
   const dBuf = await fs.readFile(item.detail), dMeta = await sharp(dBuf).metadata();
@@ -65,4 +65,4 @@ if (zzBytes !== zzManifest.totalBytes || zzBytes > 12_000_000) {
   throw new Error('Zhuangzi artwork size budget or manifest mismatch: ' + zzBytes);
 }
 bytes += zzBytes;
-console.log('Verified 112 Tao/village + 81 Tao details + 22 Nam Hoa Kinh (66 WebPs) & native assets; total bytes: ' + bytes);
+console.log('Verified 112 Tao/village + 81 Tao details + 33 Nam Hoa Kinh (99 WebPs) & native assets; total bytes: ' + bytes);

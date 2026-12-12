@@ -1,6 +1,6 @@
 import { Text } from './Typography';
 import React from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { DailyBookMode, PersonalData } from '../lib/personal';
 import { Card, Button, Choice, Section, s } from './UI';
@@ -33,22 +33,19 @@ export function ExploreScreen({
   ready: boolean;
   busy: boolean;
 }) {
+  const { width } = useWindowDimensions();
+  const isWide = width >= 840;
   const mode: DailyBookMode = personal.dailyBookMode ?? 'both';
   const setBookMode = (nextMode: DailyBookMode) => {
     void onPersonal(p => ({ ...p, dailyBookMode: nextMode }));
   };
 
-  return (
+  const leftColumn = (
     <>
-      <View style={{ gap: 7 }}>
-        <Text style={s.eyebrow}>NHỮNG ĐIỀU NHỎ, HỮU ÍCH MỖI NGÀY</Text>
-        <Text style={s.title}>Tiện ích của bạn.</Text>
-      </View>
-      <TabArtwork offset={21} />
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: '#EFEBDD' }}>
         <Image source={require('../../assets/logo-ui.webp')} style={{ width: 88, height: 88, borderRadius: 20 }} />
         <View style={{ flex: 1, gap: 6 }}>
-          <Text style={s.sectionTitle}>Lịch Âm Dương – Đạo Gia</Text>
+          <Text style={s.sectionTitle}>Lịch Âm Dương 2027 – Đạo Gia</Text>
           <Text style={s.small}>Gìn giữ nếp Việt,{'\n'}đón những ngày lành.</Text>
         </View>
       </Card>
@@ -61,7 +58,7 @@ export function ExploreScreen({
         </Button>
       )}
       <Button secondary icon="book-outline" onPress={onMindfulness}>
-        Đạo Đức Kinh (81) · Nam Hoa Kinh (22) & Sách đọc
+        Đạo Đức Kinh (81) · Nam Hoa Kinh (33) & Sách đọc
       </Button>
       {ready && (
         <Card>
@@ -69,7 +66,7 @@ export function ExploreScreen({
           <Text style={s.body}>Chọn trộn xen kẽ 1–1 Lão – Trang hoặc đọc riêng từng bộ sách mỗi ngày.</Text>
           <Choice
             title="Trộn xen kẽ Lão Tử & Trang Tử (1–1)"
-            description="Đan xen luân phiên 81 chương Đạo Đức Kinh và 22 thiên Nam Hoa Kinh."
+            description="Đan xen luân phiên 81 chương Đạo Đức Kinh và 33 thiên Nam Hoa Kinh."
             selected={mode === 'both'}
             onPress={() => setBookMode('both')}
           />
@@ -85,6 +82,11 @@ export function ExploreScreen({
           />
         </Card>
       )}
+    </>
+  );
+
+  const rightColumn = (
+    <>
       {ready && (
         <NativeSettings
           settings={personal.reminders}
@@ -116,6 +118,27 @@ export function ExploreScreen({
         Quyền riêng tư & nguồn dữ liệu
       </Button>
       <RemoteSponsorBanner />
+    </>
+  );
+
+  return (
+    <>
+      <View style={{ gap: 7 }}>
+        <Text style={s.eyebrow}>NHỮNG ĐIỀU NHỎ, HỮU ÍCH MỖI NGÀY</Text>
+        <Text style={s.title}>Tiện ích của bạn.</Text>
+      </View>
+      <TabArtwork offset={21} />
+      {isWide ? (
+        <View style={{ flexDirection: 'row', gap: 22, alignItems: 'flex-start' }}>
+          <View style={{ flex: 1, gap: 16 }}>{leftColumn}</View>
+          <View style={{ flex: 1, gap: 16 }}>{rightColumn}</View>
+        </View>
+      ) : (
+        <>
+          {leftColumn}
+          {rightColumn}
+        </>
+      )}
     </>
   );
 }

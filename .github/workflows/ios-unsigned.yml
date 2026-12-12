@@ -63,14 +63,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/tts build/books
-          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "*.onnx" --dir build/tts --clobber
-          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "*.epub" --dir build/books --clobber
+          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "tiny-voca-bi-v1-fp16.onnx" --dir build/tts --clobber
+          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "Dao-Duc-Kinh-81-Chuong.epub" --dir build/books --clobber
+          gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "Nam-Hoa-Kinh-33-Thien.epub" --dir build/books --clobber
           gh release download ios-assets-v1 --repo "${{ github.repository }}" --pattern "tao-translations.local.json" --dir src/data --clobber
           ls -lh build/tts build/books src/data/tao-translations.local.json
-          test -s build/tts/nam-minh-daogia-v1-fp16.onnx
-          test -s build/tts/thuc-doan-sach-hien-dai-fp16.onnx
+          test -s build/tts/tiny-voca-bi-v1-fp16.onnx
           test -s build/books/Dao-Duc-Kinh-81-Chuong.epub
-          test -s build/books/Nam-Hoa-Kinh-22-Thien.epub
+          test -s build/books/Nam-Hoa-Kinh-33-Thien.epub
           test -s src/data/tao-translations.local.json
       - name: Verify source and artwork
         run: |

@@ -20,16 +20,24 @@ export function Section({ title, action, onPress }: { title: string; action?: st
 export function Sheet({ visible, title, onClose, dismissOnBackdrop = true, children }: PropsWithChildren<{ visible: boolean; title: string; onClose: () => void; dismissOnBackdrop?: boolean }>) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const sheetMaxWidth = width >= 720 ? 740 : 540;
-  return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
-    <KeyboardAvoidingView style={s.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+  const isTablet = width >= 600;
+  const sheetMaxWidth = width >= 840 ? 780 : isTablet ? 620 : 540;
+  return <Modal visible={visible} transparent animationType={isTablet ? 'fade' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
+    <KeyboardAvoidingView style={[s.overlay, isTablet && { justifyContent: 'center', padding: 24 }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {dismissOnBackdrop ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Đóng cửa sổ" onPress={onClose} style={StyleSheet.absoluteFill} />
       ) : (
         <View style={StyleSheet.absoluteFill} />
       )}
-      <View style={[s.sheet, { maxWidth: sheetMaxWidth, paddingBottom: Math.max(insets.bottom, 20), marginTop: insets.top + 20 }]} accessibilityViewIsModal>
-        <View style={s.handle} /><View style={[s.row, { paddingHorizontal: 22, marginBottom: 10 }]}><Text style={s.sectionTitle}>{title}</Text><IconButton name="close" label="Đóng" onPress={onClose} /></View>
+      <View
+        style={[
+          s.sheet,
+          { maxWidth: sheetMaxWidth, paddingBottom: Math.max(insets.bottom, 20), marginTop: isTablet ? 0 : insets.top + 20 },
+          isTablet && { borderRadius: 28, maxHeight: '88%', paddingTop: 18 },
+        ]}
+        accessibilityViewIsModal
+      >
+        {!isTablet && <View style={s.handle} />}<View style={[s.row, { paddingHorizontal: 22, marginBottom: 10 }]}><Text style={s.sectionTitle}>{title}</Text><IconButton name="close" label="Đóng" onPress={onClose} /></View>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 12, gap: 16 }}>{children}</ScrollView>
       </View>
     </KeyboardAvoidingView>

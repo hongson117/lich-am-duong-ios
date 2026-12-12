@@ -57,7 +57,7 @@ const tsLines = [
 let totalDetailBytes = 0;
 let totalSquareBytes = 0;
 
-for (let i = 1; i <= 22; i++) {
+for (let i = 1; i <= zhuangziChapters.length; i++) {
   const numStr = String(i).padStart(2, '0');
   const chMeta = zhuangziChapters.find((c) => c.chapter === i);
   if (!chMeta) throw new Error(`Missing chapter ${i} in ${CHAPTERS_PATH}`);
@@ -142,5 +142,5 @@ await fs.writeFile(
 );
 
 console.log(
-  `Generated 22 Nam Hoa Kinh WebP sets -> detail=${totalDetailBytes} B, square+thumb=${totalSquareBytes} B, total=${totalDetailBytes + totalSquareBytes} B`
+  `Generated ${images.length} Nam Hoa Kinh WebP sets -> detail=${totalDetailBytes} B, square+thumb=${totalSquareBytes} B, total=${totalDetailBytes + totalSquareBytes} B`
 );

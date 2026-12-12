@@ -1,6 +1,6 @@
 import { Text } from './Typography';
 import React, { useMemo, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import {
   CivilDate,
   monthGrid,
@@ -36,6 +36,9 @@ export function MonthScreen({
   onConvert: () => void;
   memorials: Memorial[];
 }) {
+  const { width } = useWindowDimensions();
+  const isTablet = width >= 600;
+  const isWide = width >= 840;
   const [month, setMonth] = useState(date);
   const grid = useMemo(() => monthGrid(month.month, month.year), [month.month, month.year]);
   const lunar = solarToLunar(date);
@@ -63,14 +66,8 @@ export function MonthScreen({
   }, [memorials, grid, month.month, month.year]);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  return (
+  const calendarColumn = (
     <>
-      <View style={{ gap: 7 }}>
-        <Text style={s.eyebrow}>MỘT THÁNG, NHIỀU ĐIỀU ĐẸP</Text>
-        <Text style={s.title}>Lịch của bạn.</Text>
-        <Text style={s.body}>Ngày dương rõ ràng, ngày âm và tiết lệ Đạo gia ngay bên dưới.</Text>
-      </View>
-      <TabArtwork date={month} offset={0} />
       <View
         onTouchStart={e => {
           const t = e.nativeEvent;
@@ -138,6 +135,7 @@ export function MonthScreen({
                   key={dateKey(d)}
                   style={[
                     ms.cell,
+                    isTablet && { minHeight: 70 },
                     selected && ms.selected,
                     current && !selected && ms.current,
                     !isMonth && { opacity: 0.32 },
@@ -164,14 +162,6 @@ export function MonthScreen({
         </Card>
       </View>
 
-      <Card style={{ backgroundColor: '#F3EFE4', borderColor: '#E5DDD0', paddingVertical: 12 }}>
-        <Text style={[s.eyebrow, { color: C.gold }]}>THẬP NHỊ TÍCH QUÁI · THÁNG {tichQuai.lunarMonth} ÂM LỊCH</Text>
-        <Text style={s.bodyStrong}>
-          {tichQuai.symbol} Quẻ {tichQuai.hexagram} · {tichQuai.title}
-        </Text>
-        <Text style={s.small}>{tichQuai.summary}</Text>
-      </Card>
-
       <View style={s.row}>
         <View style={{ flex: 1 }}>
           <Button
@@ -190,48 +180,87 @@ export function MonthScreen({
           </Button>
         </View>
       </View>
+    </>
+  );
 
-      <Card>
-        <View style={s.row}>
-          <View style={{ gap: 4 }}>
-            <Text style={s.sectionTitle}>
-              {WEEKDAYS[weekday(date)]}, {date.day}/{date.month}
-            </Text>
-            <Text style={s.body}>
-              Âm lịch {lunar.day}/{lunar.month}
-              {lunar.leap ? ' nhuận' : ''}/{lunar.year}
-            </Text>
-          </View>
-          <View style={ms.dateBlock}>
-            <Text style={{ fontSize: 32, fontWeight: '600', color: C.green }}>{date.day}</Text>
-          </View>
-        </View>
-        <View style={s.wrap}>
-          <Chip>{a.label}</Chip>
-          <Chip color={C.coral} bg={C.peach}>
-            {ccDay}
-          </Chip>
-          <Chip color={C.green} bg="#E6EFE1">
-            {napAm.name}
-          </Chip>
-        </View>
-        {holidays(date).map(x => (
-          <Text key={x} style={s.bodyStrong}>
-            {x}
+  const selectedDayCard = (
+    <Card>
+      <View style={s.row}>
+        <View style={{ gap: 4 }}>
+          <Text style={s.sectionTitle}>
+            {WEEKDAYS[weekday(date)]}, {date.day}/{date.month}
           </Text>
-        ))}
-        {daoistEvents.map(ev => (
-          <Text key={ev.id} style={[s.bodyStrong, { color: C.green }]}>
-            {ev.title}
+          <Text style={s.body}>
+            Âm lịch {lunar.day}/{lunar.month}
+            {lunar.leap ? ' nhuận' : ''}/{lunar.year}
           </Text>
-        ))}
-        <Text style={s.small}>
-          Trực {a.officer.name} · Tiết {a.term.toLowerCase()}
+        </View>
+        <View style={ms.dateBlock}>
+          <Text style={{ fontSize: 32, fontWeight: '600', color: C.green }}>{date.day}</Text>
+        </View>
+      </View>
+      <View style={s.wrap}>
+        <Chip>{a.label}</Chip>
+        <Chip color={C.coral} bg={C.peach}>
+          {ccDay}
+        </Chip>
+        <Chip color={C.green} bg="#E6EFE1">
+          {napAm.name}
+        </Chip>
+      </View>
+      {holidays(date).map(x => (
+        <Text key={x} style={s.bodyStrong}>
+          {x}
         </Text>
-        <Button onPress={onViewDay} icon="sunny-outline">
-          Xem chi tiết ngày
-        </Button>
-      </Card>
+      ))}
+      {daoistEvents.map(ev => (
+        <Text key={ev.id} style={[s.bodyStrong, { color: C.green }]}>
+          {ev.title}
+        </Text>
+      ))}
+      <Text style={s.small}>
+        Trực {a.officer.name} · Tiết {a.term.toLowerCase()}
+      </Text>
+      <Button onPress={onViewDay} icon="sunny-outline">
+        Xem chi tiết ngày
+      </Button>
+    </Card>
+  );
+
+  const tichQuaiCard = (
+    <Card style={{ backgroundColor: '#F3EFE4', borderColor: '#E5DDD0', paddingVertical: 12 }}>
+      <Text style={[s.eyebrow, { color: C.gold }]}>THẬP NHỊ TÍCH QUÁI · THÁNG {tichQuai.lunarMonth} ÂM LỊCH</Text>
+      <Text style={s.bodyStrong}>
+        {tichQuai.symbol} Quẻ {tichQuai.hexagram} · {tichQuai.title}
+      </Text>
+      <Text style={s.small}>{tichQuai.summary}</Text>
+    </Card>
+  );
+
+  return (
+    <>
+      <View style={{ gap: 7 }}>
+        <Text style={s.eyebrow}>MỘT THÁNG, NHIỀU ĐIỀU ĐẸP</Text>
+        <Text style={s.title}>Lịch của bạn.</Text>
+        <Text style={s.body}>Ngày dương rõ ràng, ngày âm và tiết lệ Đạo gia ngay bên dưới.</Text>
+      </View>
+      {isWide ? (
+        <View style={{ flexDirection: 'row', gap: 22, alignItems: 'flex-start' }}>
+          <View style={{ flex: 1.15, gap: 16 }}>{calendarColumn}</View>
+          <View style={{ flex: 0.85, gap: 16 }}>
+            {selectedDayCard}
+            {tichQuaiCard}
+            <TabArtwork date={month} offset={0} />
+          </View>
+        </View>
+      ) : (
+        <>
+          <TabArtwork date={month} offset={0} />
+          {calendarColumn}
+          {tichQuaiCard}
+          {selectedDayCard}
+        </>
+      )}
     </>
   );
 }
